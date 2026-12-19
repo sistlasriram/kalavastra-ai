@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalaVastra AI — Handloom Marketplace & Design Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Subtle Heritage Accent Strip -->
+  <div class="ikat-border" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" />
+            <path d="M12 2V22" />
+            <path d="M4 7L20 17" />
+            <path d="M20 7L4 17" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="appTitle">చేనేత AI మార్కెట్‌ప్లేస్</div>
+          <div class="brand-sub" data-i18n="appSubtitle">చేనేత కళాకారులు & టైలర్ల కోసం AI డిజైన్ సహాయకుడు</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-secondary btn-sm" id="btnOpenPublicTracker" data-i18n="trackOrderTopBtn">📦 ఆర్డర్ ట్రాక్</button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="te" id="btnLangTe">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="en" id="btnLangEn">English</button>
+        </div>
+        <button type="button" class="btn-voice-pill" id="btnToggleVoicePanel" title="Voice Helper">
+          <span class="pulse-dot" id="voicePulseDot"></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span data-i18n="voiceHelperBtn">తెలుగు వాయిస్ సహాయకుడు</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sleek Multilingual Voice Assistant Bar -->
+  <section class="voice-bar" id="voiceBar" aria-live="polite">
+    <div class="voice-bar-inner">
+      <div class="voice-controls">
+        <button type="button" class="btn-mic" id="btnVoiceMic">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <span id="micBtnLabel" data-i18n="micStart">మాట్లాడండి</span>
+        </button>
+        <button type="button" class="btn-speak-page" id="btnSpeakPageHelp">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <span data-i18n="hearHelp">సహాయం వినండి</span>
+        </button>
+        <button type="button" class="btn-speak-page" id="btnVoiceMute" title="Mute or Unmute Voice">
+          <span id="voiceMuteLabel" data-i18n="muteVoiceBtn">మ్యూట్</span>
+        </button>
+        <button type="button" class="btn-speak-page" id="btnVoiceStop" title="Stop Voice">
+          <span data-i18n="stopSpeakBtn">ఆపండి</span>
+        </button>
+        <label class="auto-speak-label">
+          <input type="checkbox" id="chkAutoSpeak" checked />
+          <span data-i18n="autoSpeak">ఆటో వాయిస్ గైడ్</span>
+        </label>
+        <label class="auto-speak-label" title="Keep microphone listening continuously after replies">
+          <input type="checkbox" id="chkHandsFree" />
+          <span data-i18n="handsFreeLabel">హాండ్స్-ఫ్రీ</span>
+        </label>
+      </div>
+      <div class="voice-status-box">
+        <div class="voice-status-tag" id="voiceStatusTag" data-i18n="voiceReady">సిద్ధంగా ఉంది</div>
+        <span id="voiceEngineBadge" style="font-size:0.7rem;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);color:#bae6fd;border:1px solid rgba(56,189,248,0.3);white-space:nowrap;">Gemini AI</span>
+        <div id="voiceWaveBars" class="voice-wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div id="voiceLevelTrack" aria-hidden="true" style="display:none;width:54px;height:6px;background:rgba(255,255,255,0.16);border-radius:999px;overflow:hidden;flex-shrink:0;">
+          <div id="voiceLevelFill" style="width:12%;height:100%;background:#34d399;transition:width 60ms linear;"></div>
+        </div>
+        <p class="voice-transcript" id="voiceSubtitle" data-i18n="voiceWelcomeIdle">
+          నమస్కారం! మీరు కస్టమర్, టైలర్ లేదా చేనేత కళాకారుడిగా లాగిన్ అవ్వడానికి మీ పాత్రను ఎంచుకోండి.
+        </p>
+        <audio id="kalavastraTtsAudio" preload="auto" style="display:none;"></audio>
+      </div>
+    </div>
+    <div class="voice-quick-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="voice-quick-chips" id="voiceQuickChips"></div>
+      <form id="voiceCmdForm" style="display:flex;gap:6px;align-items:center;" autocomplete="off">
+        <input type="text" id="voiceCmdInput" placeholder="వాయిస్ కమాండ్ లేదా ప్రశ్న (ఉదా: సహాయం, ఆర్డర్లు)..." style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);color:#fff;border-radius:999px;padding:4px 12px;font-size:0.78rem;width:230px;" />
+        <button type="submit" id="btnVoiceCmdGo" class="voice-chip" data-i18n="voiceCmdSendBtn" style="background:rgba(13,148,136,0.45);border-color:#5eead4;color:#fff;">వెళ్ళండి</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Simulated SMS Notification Toast (for OTP Testing) -->
+  <div id="smsToastContainer" class="sms-toast-container" aria-live="assertive"></div>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: ROLE-BASED ENTRY ==================== -->
+    <section id="viewEntry" class="view active">
+      <div class="hero-header">
+        <span class="hero-badge" data-i18n="stageBadge">AI ఆధారిత చేనేత ప్లాట్‌ఫారమ్</span>
+        <h1 data-i18n="entryHeading">మీ పాత్రను ఎంచుకుని ప్రారంభించండి</h1>
+      </div>
+
+      <div class="role-grid">
+        <!-- Customer Portal -->
+        <article class="role-card role-customer" data-role="customer">
+          <div class="role-accent-bar" aria-hidden="true"></div>
+          <div class="role-card-top">
+            <span class="role-pill-tag" data-i18n="portalTagCustomer">కస్టమర్ పోర్టల్</span>
+            <button type="button" class="btn-icon-speak role-speak-btn" data-speak-role="customer" title="Listen in Telugu" aria-label="Listen Customer guide in Telugu">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+          <div class="role-emblem">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <h2 data-i18n="roleCustomerTitle">కస్టమర్ (Customer)</h2>
+          <div class="role-palette-line" aria-hidden="true">
+            <span style="background:#0f766e"></span>
+            <span style="background:#1d4ed8"></span>
+            <span style="background:#0284c7"></span>
+          </div>
+          <button type="button" class="btn-role-cta btn-role-select" data-role="customer">
+            <span data-i18n="loginAsCustomer">కస్టమర్‌గా లాగిన్ / రిజిస్టర్</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </article>
+
+        <!-- Tailor Portal -->
+        <article class="role-card role-tailor" data-role="tailor">
+          <div class="role-accent-bar" aria-hidden="true"></div>
+          <div class="role-card-top">
+            <span class="role-pill-tag" data-i18n="portalTagTailor">టైలర్ పోర్టల్</span>
+            <button type="button" class="btn-icon-speak role-speak-btn" data-speak-role="tailor" title="Listen in Telugu" aria-label="Listen Tailor guide in Telugu">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+          <div class="role-emblem">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <h2 data-i18n="roleTailorTitle">టైలర్ (Tailor)</h2>
+          <div class="role-palette-line" aria-hidden="true">
+            <span style="background:#b45309"></span>
+            <span style="background:#c2410c"></span>
+            <span style="background:#d97706"></span>
+          </div>
+          <button type="button" class="btn-role-cta btn-role-select" data-role="tailor">
+            <span data-i18n="loginAsTailor">టైలర్‌గా లాగిన్ / రిజిస్టర్</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </article>
+
+        <!-- Handloom Weaver Portal -->
+        <article class="role-card role-weaver" data-role="weaver">
+          <div class="role-accent-bar" aria-hidden="true"></div>
+          <div class="role-card-top">
+            <span class="role-pill-tag" data-i18n="portalTagWeaver">చేనేత పోర్టల్</span>
+            <button type="button" class="btn-icon-speak role-speak-btn" data-speak-role="weaver" title="Listen in Telugu" aria-label="Listen Weaver guide in Telugu">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+          <div class="role-emblem">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4v16"></path>
+              <path d="M9 4v16"></path>
+              <path d="M15 4v16"></path>
+              <path d="M20 4v16"></path>
+              <path d="M2 8h20"></path>
+              <path d="M2 16h20"></path>
+              <path d="M6 12h12"></path>
+            </svg>
+          </div>
+          <h2 data-i18n="roleWeaverTitle">చేనేత కళాకారుడు (Handloom Weaver)</h2>
+          <div class="role-palette-line" aria-hidden="true">
+            <span style="background:#9f1239"></span>
+            <span style="background:#be185d"></span>
+            <span style="background:#b45309"></span>
+          </div>
+          <button type="button" class="btn-role-cta btn-role-select" data-role="weaver">
+            <span data-i18n="loginAsWeaver">చేనేత కళాకారుడిగా లాగిన్ / రిజిస్టర్</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ROLE AUTH (LOGIN / REGISTER / FORGOT OTP) ==================== -->
+    <section id="viewAuth" class="view">
+      <div class="auth-shell">
+        <button type="button" class="btn-back" id="btnBackToRoles">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span data-i18n="changeRole">పాత్రను మార్చండి</span>
+        </button>
+
+        <div class="auth-card" id="authCard">
+          <div class="auth-role-header" id="authRoleBanner">
+            <div class="auth-role-icon" id="authRoleIcon"></div>
+            <div>
+              <div class="auth-role-kicker" data-i18n="selectedPortal">ఎంచుకున్న పోర్టల్</div>
+              <h2 id="authRoleHeading">కస్టమర్ (Customer)</h2>
+            </div>
+            <button type="button" class="btn-icon-speak dark-speak" id="btnSpeakAuthIntro" title="Speak guide">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+          </div>
+
+          <!-- Auth Tabs -->
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="login" id="tabLogin" data-i18n="tabLogin">లాగిన్</button>
+            <button type="button" class="auth-tab" data-auth-mode="register" id="tabRegister" data-i18n="tabRegister">రిజిస్టర్</button>
+            <button type="button" class="auth-tab" data-auth-mode="forgot" id="tabForgot" data-i18n="tabForgot">OTP రీసెట్</button>
+          </div>
+
+          <!-- Status / Error Message Banner -->
+          <div id="authAlert" class="alert hidden" role="alert">
+            <span id="authAlertText"></span>
+            <button type="button" id="btnSwitchToRegisterFromAlert" class="btn-inline-cta hidden" data-i18n="registerNow">ఇప్పుడే రిజిస్టర్ అవ్వండి</button>
+          </div>
+
+          <!-- FORM A: LOGIN -->
+          <form id="formLogin" class="auth-form">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="loginPhone" data-i18n="phoneLabel">ఫోన్ నంబర్ (Phone Number)</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpPhone" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="loginPhone" data-dictate-type="phone" title="Speak phone number">🎙️</button>
+                </div>
+              </div>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="loginPhone" inputmode="numeric" maxlength="14" placeholder="9876543210" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="loginPassword" data-i18n="passwordLabel">పాస్‌వర్డ్ (Password)</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpPassword" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="loginPassword" data-dictate-type="password" title="Speak password">🎙️</button>
+                </div>
+              </div>
+              <div class="password-wrap">
+                <input type="password" id="loginPassword" minlength="6" placeholder="••••••" required />
+                <button type="button" class="btn-toggle-pw" data-target="loginPassword" aria-label="Toggle password">👁</button>
+              </div>
+            </div>
+
+            <div class="form-footer-links">
+              <button type="button" class="link-btn" id="btnGoForgot" data-i18n="forgotPwLink">పాస్‌వర్డ్ మర్చిపోయారా? (OTP ద్వారా మార్చండి)</button>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full" id="btnSubmitLogin">
+              <span data-i18n="btnLogin">లాగిన్ చేయండి</span>
+            </button>
+
+            <p class="switch-hint">
+              <span data-i18n="notRegisteredYet">ఇంకా రిజిస్టర్ కాలేదా?</span>
+              <button type="button" class="link-btn" id="btnGoRegister" data-i18n="createAccountLink">ఫోన్ నంబర్‌తో రిజిస్టర్ అవ్వండి</button>
+            </p>
+          </form>
+
+          <!-- FORM B: REGISTER -->
+          <form id="formRegister" class="auth-form hidden">
+            <div class="form-group">
+              <div class="label-row">
+                <label for="regName" data-i18n="nameLabel">పూర్తి పేరు (Full Name)</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpName" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="regName" data-dictate-type="name" title="Speak name">🎙️</button>
+                </div>
+              </div>
+              <input type="text" id="regName" minlength="2" placeholder="ఉదా: రాజు / Lakshmi" required />
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="regPhone" data-i18n="phoneLabel">ఫోన్ నంబర్ (Phone Number)</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpPhone" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="regPhone" data-dictate-type="phone" title="Speak phone number">🎙️</button>
+                </div>
+              </div>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="regPhone" inputmode="numeric" maxlength="14" placeholder="9876543210" required />
+              </div>
+            </div>
+
+            <div class="form-group" id="regLocationGroup">
+              <div class="label-row">
+                <label for="regLocation" data-i18n="locationLabel">ఊరు / నగరం (Village / City)</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpLocation" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="regLocation" data-dictate-type="location" title="Speak location">🎙️</button>
+                </div>
+              </div>
+              <input type="text" id="regLocation" placeholder="ఉదా: పోచంపల్లి / వరంగల్ / హైదరాబాద్" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="regPassword" data-i18n="passwordLabel">పాస్‌వర్డ్ (Password)</label>
+                  <div class="field-voice-actions">
+                    <button type="button" class="btn-field-speak" data-speak-key="helpNewPassword" title="Hear instruction">🔊</button>
+                    <button type="button" class="btn-field-mic" data-dictate-target="regPassword" data-dictate-type="password" title="Speak password">🎙️</button>
+                  </div>
+                </div>
+                <div class="password-wrap">
+                  <input type="password" id="regPassword" minlength="6" placeholder="కనీసం 6 అక్షరాలు" required />
+                  <button type="button" class="btn-toggle-pw" data-target="regPassword" aria-label="Toggle password">👁</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="regConfirmPassword" data-i18n="confirmPasswordLabel">పాస్‌వర్డ్ నిర్ధారణ</label>
+                  <div class="field-voice-actions">
+                    <button type="button" class="btn-field-mic" data-dictate-target="regConfirmPassword" data-dictate-type="password" title="Speak confirm password">🎙️</button>
+                  </div>
+                </div>
+                <div class="password-wrap">
+                  <input type="password" id="regConfirmPassword" minlength="6" placeholder="మళ్లీ నమోదు చేయండి" required />
+                  <button type="button" class="btn-toggle-pw" data-target="regConfirmPassword" aria-label="Toggle password">👁</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full" id="btnSubmitRegister">
+              <span data-i18n="btnRegister">రిజిస్టర్ చేసి కొనసాగండి</span>
+            </button>
+
+            <p class="switch-hint">
+              <span data-i18n="alreadyRegistered">ఇప్పటికే ఖాతా ఉందా?</span>
+              <button type="button" class="link-btn" id="btnGoLoginFromReg" data-i18n="goToLoginLink">లాగిన్ పేజీకి వెళ్ళండి</button>
+            </p>
+          </form>
+
+          <!-- FORM C: FORGOT PASSWORD (SEND OTP TO PHONE) -->
+          <form id="formForgot" class="auth-form hidden">
+            <div class="otp-step-indicator">
+              <span class="step-pill active" id="otpStep1Pill" data-i18n="otpStep1">1. ఫోన్ నంబర్‌కు OTP పొందండి</span>
+              <span class="step-pill" id="otpStep2Pill" data-i18n="otpStep2">2. OTP & కొత్త పాస్‌వర్డ్</span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="forgotPhone" data-i18n="registeredPhoneLabel">నమోదైన ఫోన్ నంబర్</label>
+                <div class="field-voice-actions">
+                  <button type="button" class="btn-field-speak" data-speak-key="helpForgotPhone" title="Hear instruction">🔊</button>
+                  <button type="button" class="btn-field-mic" data-dictate-target="forgotPhone" data-dictate-type="phone" title="Speak phone number">🎙️</button>
+                </div>
+              </div>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+91</span>
+                <input type="tel" id="forgotPhone" inputmode="numeric" maxlength="14" placeholder="9876543210" required />
+              </div>
+            </div>
+
+            <button type="button" class="btn-secondary btn-full" id="btnSendOtp">
+              <span data-i18n="btnSendOtp">ఫోన్ నంబర్‌కు OTP పంపండి</span>
+            </button>
+
+            <div id="otpVerifySection" class="otp-verify-section hidden">
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="forgotOtp" data-i18n="otpLabel">6 అంకెల OTP</label>
+                  <div class="field-voice-actions">
+                    <button type="button" class="btn-field-speak" data-speak-key="helpOtp" title="Hear instruction">🔊</button>
+                    <button type="button" class="btn-field-mic" data-dictate-target="forgotOtp" data-dictate-type="otp" title="Speak OTP">🎙️</button>
+                  </div>
+                </div>
+                <input type="text" id="forgotOtp" inputmode="numeric" maxlength="6" placeholder="123456" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="forgotNewPw" data-i18n="newPasswordLabel">కొత్త పాస్‌వర్డ్</label>
+                  <div class="field-voice-actions">
+                    <button type="button" class="btn-field-mic" data-dictate-target="forgotNewPw" data-dictate-type="password" title="Speak new password">🎙️</button>
+                  </div>
+                  <div class="password-wrap">
+                    <input type="password" id="forgotNewPw" minlength="6" placeholder="కనీసం 6 అక్షరాలు" />
+                    <button type="button" class="btn-toggle-pw" data-target="forgotNewPw" aria-label="Toggle password">👁</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="forgotConfirmPw" data-i18n="confirmPasswordLabel">పాస్‌వర్డ్ నిర్ధారణ</label>
+                  <div class="field-voice-actions">
+                    <button type="button" class="btn-field-mic" data-dictate-target="forgotConfirmPw" data-dictate-type="password" title="Speak confirm password">🎙️</button>
+                  </div>
+                  <div class="password-wrap">
+                    <input type="password" id="forgotConfirmPw" minlength="6" placeholder="మళ్లీ నమోదు చేయండి" />
+                    <button type="button" class="btn-toggle-pw" data-target="forgotConfirmPw" aria-label="Toggle password">👁</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full" id="btnResetPassword">
+                <span data-i18n="btnResetPw">OTP నిర్ధారించి పాస్‌వర్డ్ మార్చండి</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ROLE-BASED WORKSPACE (PHASE 2) ==================== -->
+    <section id="viewDashboard" class="view">
+      <div class="dash-header-card">
+        <div class="dash-user-meta">
+          <div class="dash-avatar" id="dashAvatar"></div>
+          <div>
+            <span class="role-chip" id="dashRoleChip">Customer</span>
+            <h1 id="dashGreeting">నమస్కారం!</h1>
+            <p class="dash-phone-line">
+              +91-<span id="dashPhone"></span>
+              <span id="dashLocationWrap" class="hidden"> • <span id="dashLocation"></span></span>
+            </p>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button type="button" class="btn-secondary" id="btnSpeakDashWelcome">
+            <span data-i18n="hearDashboard">వాయిస్ గైడ్</span>
+          </button>
+          <button type="button" class="btn-danger-outline" id="btnLogout" data-i18n="logout">లాగ్ అవుట్</button>
+        </div>
+      </div>
+
+      <!-- Role Workspace Tabs -->
+      <div class="workspace-tabs" id="workspaceTabs" role="tablist">
+        <button type="button" class="ws-tab" data-ws-tab="marketplace" id="wsTabMarketplace" data-i18n="wsTabMarketplace">చేనేత షాప్</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="customer_tailoring" id="wsTabCustomerTailoring" data-i18n="wsTabCustomerTailoring">టైలరింగ్ &amp; కొలతలు</button>
+        <button type="button" class="ws-tab active" data-ws-tab="onboarding" id="wsTabOnboarding" data-i18n="wsTabProfile">నా ప్రొఫైల్</button>
+        <button type="button" class="ws-tab" data-ws-tab="market" id="wsTabMarket" data-i18n="wsTabMarket">మార్కెట్ &amp; డిమాండ్</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="feasibility" id="wsTabFeasibility" data-i18n="wsTabFeasibility">వనరుల సాధ్యత</button>
+        <button type="button" class="ws-tab" data-ws-tab="design" id="wsTabDesign" data-i18n="wsTabDesign">AI డిజైన్ &amp; ధర</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="loom" id="wsTabLoom" data-i18n="wsTabLoom">స్మార్ట్ మగ్గం</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="orchestrator" id="wsTabOrchestrator" data-i18n="wsTabOrchestrator">AI ఆర్కెస్ట్రేటర్</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="tailor_orders" id="wsTabTailorOrders"><span data-i18n="wsTabTailorOrders">కస్టమర్ ఆర్డర్లు</span> <span id="tailorOrdersBadge" class="notif-badge hidden">0</span></button>
+        <button type="button" class="ws-tab" data-ws-tab="tailor" id="wsTabTailor" data-i18n="wsTabTailor">టైలరింగ్ &amp; కటింగ్</button>
+        <button type="button" class="ws-tab" data-ws-tab="fitting" id="wsTabFitting" data-i18n="wsTabFitting">వర్చువల్ ఫిట్టింగ్</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="cart" id="wsTabCart"><span data-i18n="wsTabCart">నా బ్యాగ్</span> <span id="cartBadge" class="notif-badge hidden">0</span></button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="wishlist" id="wsTabWishlist"><span data-i18n="wsTabWishlist">విష్‌లిస్ట్</span> <span id="wishlistBadge" class="notif-badge hidden">0</span></button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="customer_support" id="wsTabCustomerSupport" data-i18n="wsTabCustomerSupport">కస్టమర్ సపోర్ట్</button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="interact" id="wsTabInteract"><span data-i18n="wsTabInteract">టైలర్-కస్టమర్ చాట్</span> <span id="interactBadge" class="notif-badge hidden">0</span></button>
+        <button type="button" class="ws-tab hidden" data-ws-tab="tracking" id="wsTabTracking" data-i18n="wsTabTracking">ట్రాకింగ్ &amp; SMS</button>
+        <button type="button" class="ws-tab" data-ws-tab="orders" id="wsTabOrders"><span data-i18n="wsTabOrders">ఆర్డర్లు &amp; అలర్ట్‌లు</span> <span id="notifBadge" class="notif-badge hidden">0</span></button>
+      </div>
+
+      <div id="dashAlert" class="alert hidden" role="alert">
+        <span id="dashAlertText"></span>
+      </div>
+
+      <!-- PANEL 1: ROLE-SPECIFIC ONBOARDING -->
+      <div id="wsPanelOnboarding" class="ws-panel active">
+        <!-- Weaver Onboarding Form -->
+        <form id="formWeaverOnboarding" class="workspace-card hidden">
+          <div class="ws-card-head">
+            <div>
+              <h2 data-i18n="weaverProfileTitle">చేనేత కళాకారుడి మగ్గం & వనరుల ప్రొఫైల్</h2>
+              <p class="ws-card-sub" data-i18n="weaverProfileSub">మీ మగ్గం, నూలు, రంగులు మరియు బడ్జెట్ ఆధారంగా AI మీకు సాధ్యమయ్యే ఆర్డర్లను సూచిస్తుంది.</p>
+            </div>
+            <button type="button" class="btn-icon-speak" id="btnSpeakWeaverProfile" title="Listen in Telugu">🔊</button>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="wvLoomType" data-i18n="loomTypeLabel">మగ్గం రకం (Loom Type)</label>
+              <select id="wvLoomType" required>
+                <option value="Pit Loom">Pit Loom (గుంట మగ్గం)</option>
+                <option value="Frame Loom">Frame Loom (ఫ్రేమ్ మగ్గం)</option>
+                <option value="Jacquard Loom">Jacquard Loom (జాక్వార్డ్ మగ్గం)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wvLocation" data-i18n="locationLabel">ఊరు / నగరం (Village / City)</label>
+              <input type="text" id="wvLocation" placeholder="ఉదా: పోచంపల్లి / గద్వాల / సిద్దిపేట" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="wvMaterials" data-i18n="materialsLabel">అందుబాటులో ఉన్న నూలు / ముడిసరుకు (Materials)</label>
+            <div class="chip-picker" data-target="wvMaterials">
+              <button type="button" class="pick-chip" data-val="Pure Silk">Pure Silk</button>
+              <button type="button" class="pick-chip" data-val="Cotton-Silk Blend">Cotton-Silk Blend</button>
+              <button type="button" class="pick-chip" data-val="Mercerized Cotton">Mercerized Cotton</button>
+              <button type="button" class="pick-chip" data-val="Organic Cotton">Organic Cotton</button>
+              <button type="button" class="pick-chip" data-val="Mulberry Silk">Mulberry Silk</button>
+              <button type="button" class="pick-chip" data-val="Tussar Silk">Tussar Silk</button>
+              <button type="button" class="pick-chip" data-val="Linen-Cotton Blend">Linen-Cotton Blend</button>
+            </div>
+            <input type="text" id="wvMaterials" placeholder="Pure Silk, Mercerized Cotton" required />
+          </div>
+
+          <div class="form-group">
+            <label for="wvColours" data-i18n="coloursLabel">అందుబాటులో ఉన్న రంగులు / డైలు (Available Colours)</label>
+            <div class="chip-picker" data-target="wvColours">
+              <button type="button" class="pick-chip" data-val="Crimson">Crimson</button>
+              <button type="button" class="pick-chip" data-val="Peacock Teal">Peacock Teal</button>
+              <button type="button" class="pick-chip" data-val="Turmeric Gold">Turmeric Gold</button>
+              <button type="button" class="pick-chip" data-val="Indigo">Indigo</button>
+              <button type="button" class="pick-chip" data-val="Maroon">Maroon</button>
+              <button type="button" class="pick-chip" data-val="Emerald">Emerald</button>
+              <button type="button" class="pick-chip" data-val="Ivory">Ivory</button>
+              <button type="button" class="pick-chip" data-val="Mustard">Mustard</button>
+            </div>
+            <input type="text" id="wvColours" placeholder="Crimson, Indigo, Gold" required />
+          </div>
+
+          <div class="form-group">
+            <label for="wvSkills" data-i18n="skillsLabel">నేత నైపుణ్యాలు (Weaving Skills)</label>
+            <div class="chip-picker" data-target="wvSkills">
+              <button type="button" class="pick-chip" data-val="Ikat Tie & Dye">Ikat Tie &amp; Dye</button>
+              <button type="button" class="pick-chip" data-val="Zari Border Weaving">Zari Border Weaving</button>
+              <button type="button" class="pick-chip" data-val="Plain & Border Weaving">Plain &amp; Border</button>
+              <button type="button" class="pick-chip" data-val="Extra-Weft Motif Weaving">Extra-Weft Motifs</button>
+              <button type="button" class="pick-chip" data-val="Checkered Weaving">Checkered Weaving</button>
+              <button type="button" class="pick-chip" data-val="Jacquard Brocade">Jacquard Brocade</button>
+            </div>
+            <input type="text" id="wvSkills" placeholder="Ikat Tie & Dye, Zari Border Weaving" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="wvBudget" data-i18n="budgetLabel">ఉత్పత్తి బడ్జెట్ (Budget in ₹)</label>
+              <input type="number" id="wvBudget" min="0" step="100" placeholder="15000" required />
+            </div>
+            <div class="form-group">
+              <label for="wvCapacity" data-i18n="capacityLabel">నెలవారీ ఉత్పత్తి సామర్థ్యం (Units / Month)</label>
+              <input type="number" id="wvCapacity" min="1" step="1" placeholder="12" required />
+            </div>
+          </div>
+
+          <div class="ws-form-actions">
+            <button type="submit" class="btn-primary" id="btnSaveWeaver">
+              <span data-i18n="saveWeaverBtn">వనరులను సేవ్ చేయండి</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btnSaveAndAnalyze">
+              <span data-i18n="saveAndCheckFeasibility">సేవ్ చేసి సాధ్యత విశ్లేషించండి →</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tailor Onboarding Form -->
+        <form id="formTailorOnboarding" class="workspace-card hidden">
+          <div class="ws-card-head">
+            <div>
+              <h2 data-i18n="tailorProfileTitle">టైలర్ సేవలు & పోర్ట్‌ఫోలియో ప్రొఫైల్</h2>
+              <p class="ws-card-sub" data-i18n="tailorProfileSub">కస్టమర్లు మిమ్మల్ని గుర్తించడానికి మీ టైలరింగ్ సేవలు మరియు అనుభవాన్ని నమోదు చేయండి.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tlServices" data-i18n="tailorServicesLabel">అందించే సేవలు (Services Offered)</label>
+            <div class="chip-picker" data-target="tlServices">
+              <button type="button" class="pick-chip" data-val="Blouse Stitching">Blouse Stitching</button>
+              <button type="button" class="pick-chip" data-val="Saree Fall & Pico">Saree Fall &amp; Pico</button>
+              <button type="button" class="pick-chip" data-val="Kurta & Ethnic Wear">Kurta &amp; Ethnic Wear</button>
+              <button type="button" class="pick-chip" data-val="Custom Alterations">Custom Alterations</button>
+              <button type="button" class="pick-chip" data-val="Lehenga & Gown">Lehenga &amp; Gown</button>
+            </div>
+            <input type="text" id="tlServices" placeholder="Blouse Stitching, Kurta & Ethnic Wear" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="tlExperience" data-i18n="experienceLabel">అనుభవం (Years of Experience)</label>
+              <input type="number" id="tlExperience" min="0" max="60" placeholder="5" required />
+            </div>
+            <div class="form-group">
+              <label for="tlLocation" data-i18n="locationLabel">ఊరు / నగరం (Village / City)</label>
+              <input type="text" id="tlLocation" placeholder="హైదరాబాద్ / వరంగల్" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tlPortfolio" data-i18n="portfolioLabel">పోర్ట్‌ఫోలియో లింక్ (Portfolio URL - Optional)</label>
+            <input type="text" id="tlPortfolio" placeholder="https://..." />
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSaveTailor">
+            <span data-i18n="saveProfileBtn">ప్రొఫైల్ సేవ్ చేయండి</span>
+          </button>
+        </form>
+
+        <!-- Customer Onboarding Form -->
+        <form id="formCustomerOnboarding" class="workspace-card hidden">
+          <div class="ws-card-head">
+            <div>
+              <h2 data-i18n="custProfileTitle">కస్టమర్ అభిరుచులు & ప్రాథమిక కొలతలు</h2>
+              <p class="ws-card-sub" data-i18n="custProfileSub">మీకు నచ్చిన రంగులు, శైలులు మరియు ఫిట్టింగ్ వివరాలు సేవ్ చేయండి.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cuPreferences" data-i18n="custPrefsLabel">ఇష్టమైన చేనేత శైలులు & రంగులు (Preferred Styles & Colours)</label>
+            <div class="chip-picker" data-target="cuPreferences">
+              <button type="button" class="pick-chip" data-val="Pochampally Ikat">Pochampally Ikat</button>
+              <button type="button" class="pick-chip" data-val="Gadwal Zari">Gadwal Zari</button>
+              <button type="button" class="pick-chip" data-val="Organic Cotton">Organic Cotton</button>
+              <button type="button" class="pick-chip" data-val="Peacock Teal">Peacock Teal</button>
+              <button type="button" class="pick-chip" data-val="Crimson & Gold">Crimson &amp; Gold</button>
+            </div>
+            <input type="text" id="cuPreferences" placeholder="Pochampally Ikat, Peacock Teal" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cuHeight" data-i18n="heightLabel">ఎత్తు (Height in cm - Optional)</label>
+              <input type="number" id="cuHeight" min="100" max="220" placeholder="165" />
+            </div>
+            <div class="form-group">
+              <label for="cuFit" data-i18n="fitPrefLabel">ఫిట్ ప్రాధాన్యత (Fit Style)</label>
+              <select id="cuFit">
+                <option value="Regular Fit">Regular Fit</option>
+                <option value="Tailored Slim">Tailored Slim</option>
+                <option value="Relaxed Comfort">Relaxed Comfort</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnSaveCustomer">
+            <span data-i18n="saveProfileBtn">ప్రొఫైల్ సేవ్ చేయండి</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- PANEL 2: CONSUMER & MARKET INTELLIGENCE + DEMAND FORECASTING -->
+      <div id="wsPanelMarket" class="ws-panel hidden">
+        <!-- Weaver Studio Own-Products Banner (Weaver Only) -->
+        <div class="shop-hero-banner hidden" id="weaverCatalogBanner" style="background: linear-gradient(135deg, #450a0a 0%, #8b2635 55%, #b45309 100%);">
+          <div>
+            <span class="shop-hero-kicker" data-i18n="weaverCatalogKicker">మీ వ్యక్తిగత మగ్గం ఉత్పత్తులు • My Handloom Creations</span>
+            <h2 data-i18n="weaverCatalogTitle">నేను నేసిన చీరలు &amp; చేనేత వస్త్రాలు</h2>
+            <p data-i18n="weaverCatalogSub">ఈ విభాగంలో మీరు మాత్రమే నేసి ప్రచురించిన చీరలు, వస్త్రాలు, స్టాక్ మరియు కస్టమర్ రివ్యూలు మాత్రమే కనిపిస్తాయి.</p>
+          </div>
+        </div>
+
+        <div class="market-toolbar">
+          <div class="filter-pills" id="marketCategoryFilters">
+            <button type="button" class="filter-pill active" data-cat="all" data-i18n="catAll">అన్నీ (All)</button>
+            <button type="button" class="filter-pill" data-cat="Saree" data-i18n="catSaree">చీరలు (Sarees)</button>
+            <button type="button" class="filter-pill" data-cat="Fabric" data-i18n="catFabric">వస్త్రాలు (Fabrics)</button>
+            <button type="button" class="filter-pill" data-cat="Dupatta" data-i18n="catDupatta">దుపట్టాలు (Dupattas)</button>
+            <button type="button" class="filter-pill" data-cat="Stole" data-i18n="catStole">స్టోల్స్ (Stoles)</button>
+          </div>
+          <div class="chart-legend-pill">
+            <span class="legend-solid"></span> <span data-i18n="legendActual">వాస్తవ డేటా (Actual)</span>
+            <span class="legend-dashed"></span> <span data-i18n="legendPredicted">అంచనా (Predicted)</span>
+          </div>
+        </div>
+
+        <div class="market-summary-row" id="marketSummaryRow"></div>
+        <div class="market-grid" id="marketGrid"></div>
+      </div>
+
+      <!-- PANEL 3: WEAVER RESOURCE & FEASIBILITY ANALYZER -->
+      <div id="wsPanelFeasibility" class="ws-panel hidden">
+        <div class="feasibility-banner">
+          <div>
+            <h2 data-i18n="feasibilityTitle">మగ్గం వనరులు & మార్కెట్ సాధ్యత విశ్లేషణ</h2>
+            <p id="feasibilitySubtext" data-i18n="feasibilitySub">మీ అందుబాటులో ఉన్న నూలు, రంగులు, మగ్గం మరియు బడ్జెట్‌తో ఏ మార్కెట్ ఉత్పత్తులు లాభదాయకంగా తయారు చేయవచ్చో తనిఖీ చేయండి.</p>
+          </div>
+          <button type="button" class="btn-primary" id="btnRunFeasibility">
+            <span data-i18n="runFeasibilityBtn">సాధ్యత విశ్లేషణ ప్రారంభించండి</span>
+          </button>
+        </div>
+
+        <div id="feasibilityResultsGrid" class="feasibility-grid"></div>
+      </div>
+
+      <!-- PANEL 4: AI DESIGN STUDIO & PRICING GUIDANCE (MODULES 4 & 5) -->
+      <div id="wsPanelDesign" class="ws-panel hidden">
+        <div class="two-col-grid">
+          <form id="formDesignGen" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="designStudioTitle">AI వస్త్ర డిజైన్ జనరేటర్</h2>
+                <p class="ws-card-sub" data-i18n="designStudioSub">మీ ఆలోచనను రంగులు, మోటిఫ్, బార్డర్ మరియు పల్లు డిజైన్‌గా మార్చుకోండి.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dsPrompt" data-i18n="designPromptLabel">డిజైన్ వివరణ (Natural Language Prompt)</label>
+              <textarea id="dsPrompt" rows="3" placeholder="e.g. Pochampally silk saree in crimson and peacock teal with geometric ikat motif and gold zari temple border" required></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dsCategory" data-i18n="categoryLabel">రకం (Category)</label>
+                <select id="dsCategory">
+                  <option value="Saree">Saree</option>
+                  <option value="Dupatta">Dupatta</option>
+                  <option value="Stole">Stole</option>
+                  <option value="Fabric">Fabric</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="dsColours" data-i18n="coloursOverrideLabel">రంగులు (Colour Palette)</label>
+                <input type="text" id="dsColours" placeholder="Crimson, Turmeric Gold, Peacock Teal" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dsMotif" data-i18n="motifLabel">మోటిఫ్ (Motif)</label>
+                <input type="text" id="dsMotif" placeholder="Geometric Diamond Ikat / Floral Lotus" />
+              </div>
+              <div class="form-group">
+                <label for="dsBorder" data-i18n="borderLabel">బార్డర్ శైలి (Border Style)</label>
+                <input type="text" id="dsBorder" placeholder="Zari Temple Border" />
+              </div>
+            </div>
+            <input type="hidden" id="dsParentId" value="" />
+            <div class="ws-form-actions">
+              <button type="submit" class="btn-primary" id="btnGenDesign">
+                <span data-i18n="generateDesignBtn">AI డిజైన్ రూపొందించండి</span>
+              </button>
+              <button type="button" class="btn-secondary hidden" id="btnCancelModify">
+                <span data-i18n="newDesignMode">కొత్త డిజైన్ మోడ్</span>
+              </button>
+            </div>
+          </form>
+
+          <form id="formPricing" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="pricingTitle">ఖర్చు, ధర & ఉత్పత్తి మార్గదర్శనం</h2>
+                <p class="ws-card-sub" data-i18n="pricingSub">నూలు, రంగులు, శ్రమ ఖర్చు ఆధారంగా అంచనా ధర & లాభం లెక్కించండి.</p>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prCategory" data-i18n="categoryLabel">రకం (Category)</label>
+                <select id="prCategory">
+                  <option value="Saree">Saree</option>
+                  <option value="Dupatta">Dupatta</option>
+                  <option value="Stole">Stole</option>
+                  <option value="Fabric">Fabric</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prMaterial" data-i18n="materialSingleLabel">నూలు (Material)</label>
+                <select id="prMaterial">
+                  <option value="Pure Silk">Pure Silk</option>
+                  <option value="Cotton-Silk Blend">Cotton-Silk Blend</option>
+                  <option value="Mercerized Cotton">Mercerized Cotton</option>
+                  <option value="Organic Cotton">Organic Cotton</option>
+                  <option value="Mulberry Silk">Mulberry Silk</option>
+                  <option value="Tussar Silk">Tussar Silk</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prRawCost" data-i18n="rawCostLabel">ముడిసరుకు ఖర్చు (₹)</label>
+                <input type="number" id="prRawCost" min="0" value="2800" />
+              </div>
+              <div class="form-group">
+                <label for="prHours" data-i18n="hoursLabel">నేత గంటలు (Weaving Hours)</label>
+                <input type="number" id="prHours" min="1" value="28" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="prRate" data-i18n="hourlyRateLabel">గంటకు శ్రమ (₹/hr)</label>
+                <input type="number" id="prRate" min="0" value="75" />
+              </div>
+              <div class="form-group">
+                <label for="prMargin" data-i18n="marginLabel">లక్ష్య లాభం (% Margin)</label>
+                <input type="number" id="prMargin" min="5" max="200" value="28" />
+              </div>
+            </div>
+            <button type="submit" class="btn-secondary" id="btnCalcPrice">
+              <span data-i18n="calcPriceBtn">ధర & పరిమాణం లెక్కించండి</span>
+            </button>
+            <div id="pricingResultBox" class="result-panel hidden"></div>
+          </form>
+        </div>
+
+        <div class="dash-section-title" style="margin-top:22px;">
+          <h2 data-i18n="designHistoryTitle">రూపొందించిన డిజైన్ల చరిత్ర (Design Gallery)</h2>
+        </div>
+        <div id="designGalleryGrid" class="market-grid"></div>
+      </div>
+
+      <!-- PANEL 5: SMART LOOM & PRODUCTION ASSISTANCE (MODULE 6 - WEAVER) -->
+      <div id="wsPanelLoom" class="ws-panel hidden">
+        <div class="two-col-grid">
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="loomAudioTitle">మగ్గం శబ్ద పర్యవేక్షణ (Acoustic Anomaly Detection)</h2>
+                <p class="ws-card-sub" data-i18n="loomAudioSub">మగ్గం WAV ఆడియోను అప్‌లోడ్ చేయండి లేదా శాంపిల్ శబ్దాన్ని పరీక్షించండి.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="loomAudioFile" data-i18n="uploadWavLabel">WAV ఆడియో ఫైల్ అప్‌లోడ్</label>
+              <input type="file" id="loomAudioFile" accept=".wav,audio/wav" />
+            </div>
+            <div class="ws-form-actions">
+              <button type="button" class="btn-primary" id="btnAnalyzeWavFile" data-i18n="analyzeUploadedAudio">అప్‌లోడ్ ఆడియో విశ్లేషించండి</button>
+              <button type="button" class="btn-secondary" id="btnSampleNormalWav" data-i18n="testNormalAudio">సాధారణ మగ్గం శాంపిల్</button>
+              <button type="button" class="btn-danger-outline" id="btnSampleAnomalyWav" data-i18n="testAnomalyAudio">లోపం గల శబ్ద శాంపిల్</button>
+            </div>
+            <div id="loomAudioResult" class="result-panel hidden"></div>
+          </div>
+
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="loomCameraTitle">కెమెరా AR నేత మార్గదర్శనం (Visual Inspection)</h2>
+                <p class="ws-card-sub" data-i18n="loomCameraSub">మగ్గం వార్ప్/వెఫ్ట్ చిత్రాన్ని అప్‌లోడ్ చేసి అమరికను తనిఖీ చేయండి.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="loomImageFile" data-i18n="uploadLoomImgLabel">మగ్గం చిత్రం (PNG/JPG)</label>
+              <input type="file" id="loomImageFile" accept="image/*" />
+            </div>
+            <div class="ws-form-actions">
+              <button type="button" class="btn-primary" id="btnInspectLoomImage" data-i18n="inspectImageBtn">చిత్రాన్ని తనిఖీ చేయండి</button>
+              <button type="button" class="btn-secondary" id="btnInspectSampleLoom" data-i18n="inspectSampleBtn">రిఫరెన్స్ ఫ్రేమ్ పరీక్ష</button>
+            </div>
+            <div id="loomCameraResult" class="result-panel hidden"></div>
+          </div>
+        </div>
+        <div class="dash-section-title" style="margin-top:22px;">
+          <h2 data-i18n="loomHistoryTitle">మగ్గం పర్యవేక్షణ చరిత్ర & దశలవారీ గైడ్</h2>
+        </div>
+        <div id="loomHistoryGrid" class="market-grid"></div>
+      </div>
+
+      <!-- PANEL 5B: TAILOR ASSIGNED CUSTOMER ORDERS QUEUE -->
+      <div id="wsPanelTailorOrders" class="ws-panel hidden">
+        <div class="workspace-card" id="tailorOrderNotifsCard" style="margin-bottom:18px;">
+          <div class="ws-card-head" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;" data-i18n="tailorOrderNotifsTitle">కస్టమర్ ఆర్డర్ నోటిఫికేషన్లు</h3>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btnTailorMarkRead" data-i18n="markAllReadBtn">అన్నీ చదివినట్లు</button>
+          </div>
+          <div id="tailorOrderNotifsList" class="stack-list"></div>
+        </div>
+        <div class="dash-section-title">
+          <h2 data-i18n="tailorQueueTitle">కస్టమర్ టైలరింగ్ ఆర్డర్లు &amp; కొలతలు</h2>
+        </div>
+        <div id="tailorOrdersQueueGrid" class="market-grid"></div>
+      </div>
+
+      <!-- PANEL 6: TAILOR DESIGN & CUTTING OPTIMIZATION (MODULES 7 & 9) -->
+      <div id="wsPanelTailor" class="ws-panel hidden">
+        <div id="activeTailorOrderBanner" class="feasibility-banner hidden"></div>
+
+        <div class="two-col-grid">
+          <form id="formTailorMatch" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="tailorMatchTitle">ఫ్యాబ్రిక్-టు-గార్మెంట్ & ఆల్టరేషన్ సహాయకుడు</h2>
+                <p class="ws-card-sub" data-i18n="tailorMatchSub">వస్త్రం రకం మరియు కస్టమర్ ఆల్టరేషన్ అభ్యర్థనను టైలరింగ్ సూచనలుగా మార్చండి.</p>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="tmMaterial" data-i18n="materialSingleLabel">వస్త్రం రకం (Fabric Material)</label>
+                <select id="tmMaterial">
+                  <option value="Pure Silk">Pure Silk</option>
+                  <option value="Cotton-Silk Blend">Cotton-Silk Blend</option>
+                  <option value="Mercerized Cotton">Mercerized Cotton</option>
+                  <option value="Organic Cotton">Organic Cotton</option>
+                  <option value="Linen-Cotton Blend">Linen-Cotton Blend</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tmLength" data-i18n="fabricLenLabel">వస్త్రం పొడవు (cm)</label>
+                <input type="number" id="tmLength" min="50" value="250" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="tmAlteration" data-i18n="alterationReqLabel">కస్టమర్ ఆల్టరేషన్ అభ్యర్థన (Alteration Notes)</label>
+              <textarea id="tmAlteration" rows="2" placeholder="e.g. Shorten sleeves by 2 inches, keep zari border intact on hem, loosen waist"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btnRunTailorMatch" data-i18n="getTailorAdviceBtn">గార్మెంట్ & సూచనలు పొందండి</button>
+            <div id="tailorMatchResult" class="result-panel hidden"></div>
+          </form>
+
+          <form id="formCuttingOpt" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="cuttingOptTitle">కటింగ్ లేఅవుట్ ఆప్టిమైజర్ (Waste Reduction)</h2>
+                <p class="ws-card-sub" data-i18n="cuttingOptSub">కస్టమర్ కొలతలు &amp; రంగులతో 2D కటింగ్ లేఅవుట్ మరియు వర్చువల్ ఫిట్ రూపొందించండి.</p>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cutGarment" data-i18n="garmentTemplateLabel">దుస్తుల రకం (Garment)</label>
+                <select id="cutGarment">
+                  <option value="Kurta">Kurta</option>
+                  <option value="Blouse">Blouse</option>
+                  <option value="Shirt">Shirt</option>
+                  <option value="Skirt">Skirt</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cutWidth" data-i18n="fabricWidthLabel">వస్త్రం వెడల్పు (Width cm)</label>
+                <input type="number" id="cutWidth" min="40" max="200" value="112" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cutLength" data-i18n="fabricLenLabel">వస్త్రం పొడవు (Length cm)</label>
+                <input type="number" id="cutLength" min="60" max="600" value="250" required />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label class="inline-check">
+                  <input type="checkbox" id="cutAllowRotate" checked />
+                  <span data-i18n="allowRotateLabel">90° నమూనా తిప్పడం అనుమతించు</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Customer Measurement Inputs Driving Both 2D Cutting Patterns & Virtual Fit -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cutHeight" data-i18n="heightLabel">ఎత్తు (సెం.మీ)</label>
+                <input type="number" id="cutHeight" min="110" max="220" value="165" required />
+              </div>
+              <div class="form-group">
+                <label for="cutChest" data-i18n="chestLabel">ఛాతీ (సెం.మీ)</label>
+                <input type="number" id="cutChest" min="60" max="150" value="92" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cutWaist" data-i18n="waistLabel">నడుము (సెం.మీ)</label>
+                <input type="number" id="cutWaist" min="50" max="145" value="76" required />
+              </div>
+              <div class="form-group">
+                <label for="cutHip" data-i18n="hipLabel">తుంటి (సెం.మీ)</label>
+                <input type="number" id="cutHip" min="65" max="160" value="98" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="cutShoulder" data-i18n="shoulderLabel">భుజాలు (సెం.మీ)</label>
+                <input type="number" id="cutShoulder" min="30" max="65" value="40" required />
+              </div>
+              <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div>
+                  <label for="cutColourHex" data-i18n="primaryColourLabel">ప్రధాన రంగు</label>
+                  <input type="color" id="cutColourHex" value="#0f766e" />
+                </div>
+                <div>
+                  <label for="cutBorderHex" data-i18n="borderColourLabel">బార్డర్ రంగు</label>
+                  <input type="color" id="cutBorderHex" value="#d97706" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-secondary" id="btnOptimizeCutting" data-i18n="runCuttingBtn">కొలతలతో కటింగ్ &amp; వర్చువల్ ఫిట్ లెక్కించు</button>
+            <div id="cuttingResultBox" class="result-panel hidden"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 7: AI VIRTUAL FITTING & 3D PERSONALIZED AVATAR (TAILOR MODULE ONLY) -->
+      <div id="wsPanelFitting" class="ws-panel hidden">
+        <div class="two-col-grid">
+          <form id="formVirtualFit" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="virtualFitTitle">3D AI వర్చువల్ ఫిట్టింగ్ & అవతార్</h2>
+                <p class="ws-card-sub" data-i18n="virtualFitSub">కొలతలు, రంగులు మరియు చేనేత నమూనా మార్చి 3D అవతార్‌పై వెంటనే చూడండి.</p>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="vfStyle" data-i18n="garmentStyleLabel">దుస్తుల శైలి</label>
+                <select id="vfStyle">
+                  <option value="Pochampally Silk Saree">Pochampally Silk Saree</option>
+                  <option value="Gadwal Zari Saree">Gadwal Zari Saree</option>
+                  <option value="Handloom Kurta">Handloom Kurta</option>
+                  <option value="Tailored Blouse">Tailored Blouse</option>
+                  <option value="Anarkali Gown">Anarkali Gown</option>
+                  <option value="Lehenga Choli">Lehenga Choli</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="vfPattern" data-i18n="vfPatternLabel">చేనేత నమూనా</label>
+                <select id="vfPattern">
+                  <option value="Pochampally Diamond Ikat">Pochampally Diamond Ikat</option>
+                  <option value="Temple Zari Border">Temple Zari Border</option>
+                  <option value="Lotus Floral Jaal">Lotus Floral Jaal</option>
+                  <option value="Kanjeevaram Peacock Butti">Kanjeevaram Peacock Butti</option>
+                  <option value="Mangalagiri Checks &amp; Stripes">Mangalagiri Checks &amp; Stripes</option>
+                  <option value="Kalamkari Heritage Print">Kalamkari Heritage Print</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="vfHeight"><span data-i18n="heightLabel">ఎత్తు (cm)</span>: <strong id="vfHeightVal">165</strong></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="range" id="vfHeightRange" min="110" max="220" value="165" style="flex:1;" />
+                  <input type="number" id="vfHeight" min="110" max="220" value="165" style="width:72px;" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="vfChest"><span data-i18n="chestLabel">ఛాతీ (cm)</span>: <strong id="vfChestVal">92</strong></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="range" id="vfChestRange" min="60" max="150" value="92" style="flex:1;" />
+                  <input type="number" id="vfChest" min="60" max="150" value="92" style="width:72px;" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="vfWaist"><span data-i18n="waistLabel">నడుము (cm)</span>: <strong id="vfWaistVal">76</strong></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="range" id="vfWaistRange" min="50" max="145" value="76" style="flex:1;" />
+                  <input type="number" id="vfWaist" min="50" max="145" value="76" style="width:72px;" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="vfHip"><span data-i18n="hipLabel">తుంటి (cm)</span>: <strong id="vfHipVal">98</strong></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="range" id="vfHipRange" min="65" max="160" value="98" style="flex:1;" />
+                  <input type="number" id="vfHip" min="65" max="160" value="98" style="width:72px;" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="vfShoulder"><span data-i18n="shoulderLabel">భుజాలు (cm)</span>: <strong id="vfShoulderVal">40</strong></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="range" id="vfShoulderRange" min="30" max="65" value="40" style="flex:1;" />
+                  <input type="number" id="vfShoulder" min="30" max="65" value="40" style="width:72px;" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-i18n="quickPalettesLabel">చేనేత రంగు కలయికలు</label>
+                <div id="vfQuickPalettes" style="display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;">
+                  <button type="button" class="filter-pill" data-c="#0f766e" data-b="#d97706" title="Peacock Teal & Gold" style="background:#0f766e;color:#fff;border-color:#d97706;padding:4px 10px;">Teal</button>
+                  <button type="button" class="filter-pill" data-c="#9f1239" data-b="#d97706" title="Crimson & Zari" style="background:#9f1239;color:#fff;border-color:#d97706;padding:4px 10px;">Crimson</button>
+                  <button type="button" class="filter-pill" data-c="#312e81" data-b="#ca8a04" title="Indigo & Mustard" style="background:#312e81;color:#fff;border-color:#ca8a04;padding:4px 10px;">Indigo</button>
+                  <button type="button" class="filter-pill" data-c="#047857" data-b="#b45309" title="Emerald & Copper" style="background:#047857;color:#fff;border-color:#b45309;padding:4px 10px;">Emerald</button>
+                  <button type="button" class="filter-pill" data-c="#7f1d1d" data-b="#f59e0b" title="Bridal Maroon & Gold" style="background:#7f1d1d;color:#fff;border-color:#f59e0b;padding:4px 10px;">Maroon</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="vfColour" data-i18n="primaryColourLabel">ప్రధాన రంగు</label>
+                <input type="color" id="vfColour" value="#0f766e" />
+              </div>
+              <div class="form-group">
+                <label for="vfBorderColour" data-i18n="borderColourLabel">బార్డర్ రంగు</label>
+                <input type="color" id="vfBorderColour" value="#d97706" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" id="btnGenAvatar" data-i18n="genAvatarBtn">HD స్నాప్‌షాట్ సేవ్ చేయండి</button>
+          </form>
+
+          <div class="workspace-card" id="avatarPreviewCard">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="avatarPreviewTitle">3D అవతార్ ప్రివ్యూ (Virtual Try-On)</h2>
+                <p class="ws-card-sub" data-i18n="avatarPreviewSub">360° తిప్పడానికి లాగండి • కొలతలు మరియు రంగులతో తక్షణమే మారుతుంది.</p>
+              </div>
+            </div>
+
+            <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#f4efe5;text-align:center;">
+              <canvas id="avatar3dCanvas" width="460" height="480" style="width:100%;max-width:460px;height:440px;display:block;margin:0 auto;cursor:grab;"></canvas>
+              <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:rgba(255,255,255,0.85);border-top:1px solid var(--border);">
+                <button type="button" class="filter-pill vf-cam-btn active" data-cam="spin">360° Spin</button>
+                <button type="button" class="filter-pill vf-cam-btn" data-cam="front">Front</button>
+                <button type="button" class="filter-pill vf-cam-btn" data-cam="threequarter">3/4 View</button>
+                <button type="button" class="filter-pill vf-cam-btn" data-cam="side">Side</button>
+                <button type="button" class="filter-pill vf-cam-btn" data-cam="back">Back</button>
+              </div>
+            </div>
+
+            <div id="vfLiveFitSpecs" class="market-meta-line" style="margin-top:10px;font-weight:600;"></div>
+            <div id="avatarPreviewBody" class="avatar-preview-body" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="panel-header-row">
+            <h3 style="margin:0;" data-i18n="patternMatchedDesignsTitle">ఎంచుకున్న నమూనాకు తగిన చేనేత డిజైన్లు</h3>
+          </div>
+          <div id="vfPatternDesignsGrid" class="market-grid" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 8: HANDLOOM STOREFRONT & ARTISAN CONNECTION (MODULE 10) -->
+      <div id="wsPanelMarketplace" class="ws-panel hidden">
+        <!-- Customer Storefront Editorial Banner -->
+        <div class="shop-hero-banner" id="shopHeroBanner">
+          <div>
+            <span class="shop-hero-kicker" data-i18n="shopKicker">నేరుగా చేనేత మగ్గాల నుండి • GI ట్యాగ్ వస్త్రాలు</span>
+            <h2 data-i18n="shopHeroTitle">అసలైన చేనేత వస్త్రాల షాపింగ్</h2>
+            <p data-i18n="shopHeroSub">పోచంపల్లి ఇక్కత్, గద్వాల జరీ, సిద్దిపేట గొల్లభామ మరియు మంగళగిరి కాటన్ వస్త్రాలను వర్చువల్ ట్రై-ఆన్ & కస్టమ్ టైలరింగ్‌తో ఆర్డర్ చేయండి.</p>
+          </div>
+          <div class="shop-hero-actions">
+            <button type="button" class="btn-secondary" id="btnSpeakShopGuide">🔊 <span data-i18n="hearShopGuide">షాపింగ్ వాయిస్ గైడ్</span></button>
+            <button type="button" class="btn-secondary hidden" id="btnHeroTailoring">✂️ <span data-i18n="wsTabCustomerTailoring">టైలరింగ్ &amp; కొలతలు</span></button>
+            <button type="button" class="btn-primary hidden" id="btnCustomerQuickCart">🛍️ <span data-i18n="viewBagBtn">నా బ్యాగ్ చూడండి</span></button>
+          </div>
+        </div>
+
+        <!-- Weaver Studio Own-Products Banner (Weaver Only) -->
+        <div class="shop-hero-banner hidden" id="weaverCatalogBanner" style="background: linear-gradient(135deg, #450a0a 0%, #8b2635 55%, #b45309 100%);">
+          <div>
+            <span class="shop-hero-kicker" data-i18n="weaverCatalogKicker">మీ వ్యక్తిగత మగ్గం ఉత్పత్తులు • My Handloom Creations</span>
+            <h2 data-i18n="weaverCatalogTitle">నేను నేసిన చీరలు &amp; చేనేత వస్త్రాలు</h2>
+            <p data-i18n="weaverCatalogSub">ఈ విభాగంలో మీరు మాత్రమే నేసి ప్రచురించిన చీరలు, వస్త్రాలు, స్టాక్ మరియు కస్టమర్ రివ్యూలు మాత్రమే కనిపిస్తాయి.</p>
+          </div>
+        </div>
+
+        <div class="market-toolbar">
+          <div class="mp-search-bar">
+            <input type="text" id="mpSearchInput" placeholder="చీరలు, పట్టు, ఇక్కత్, రంగు వెతకండి..." />
+            <button type="button" class="btn-icon-speak" id="btnVoiceShopSearch" title="Voice Search">🎙️</button>
+            <select id="mpCategorySelect">
+              <option value="all" data-i18n="catAll">అన్నీ</option>
+              <option value="Saree" data-i18n="catSaree">చీరలు</option>
+              <option value="Fabric" data-i18n="catFabric">వస్త్రాలు</option>
+              <option value="Dupatta" data-i18n="catDupatta">దుపట్టాలు</option>
+              <option value="Stole" data-i18n="catStole">స్టోల్స్</option>
+            </select>
+            <select id="mpSortSelect">
+              <option value="newest" data-i18n="sortFeatured">క్రమం: తాజావి</option>
+              <option value="price_asc" data-i18n="sortPriceAsc">ధర: తక్కువ నుండి ఎక్కువ</option>
+              <option value="price_desc" data-i18n="sortPriceDesc">ధర: ఎక్కువ నుండి తక్కువ</option>
+              <option value="rating" data-i18n="sortRating">అత్యధిక రేటింగ్</option>
+            </select>
+            <button type="button" class="btn-secondary" id="btnMpSearch" data-i18n="searchBtn">వెతకండి</button>
+          </div>
+          <button type="button" class="btn-primary hidden" id="btnToggleNewProduct" data-i18n="addProductBtn">+ కొత్త ఉత్పత్తి జాబితా</button>
+        </div>
+
+        <!-- Category Quick Pills -->
+        <div class="filter-pills" id="shopQuickCats" style="margin-bottom:18px;">
+          <button type="button" class="filter-pill active" data-cat="all" data-i18n="catAll">అన్నీ (All)</button>
+          <button type="button" class="filter-pill" data-cat="Saree" data-i18n="catSaree">చీరలు (Sarees)</button>
+          <button type="button" class="filter-pill" data-cat="Fabric" data-i18n="catFabric">వస్త్రాలు (Fabrics)</button>
+          <button type="button" class="filter-pill" data-cat="Dupatta" data-i18n="catDupatta">దుపట్టాలు (Dupattas)</button>
+          <button type="button" class="filter-pill" data-cat="Stole" data-i18n="catStole">స్టోల్స్ (Stoles)</button>
+        </div>
+
+        <!-- Weaver Add Product Form -->
+        <form id="formNewProduct" class="workspace-card hidden" style="margin-bottom:20px;">
+          <div class="ws-card-head">
+            <div><h2 data-i18n="publishProductTitle">మార్కెట్‌ప్లేస్‌లో కొత్త ఉత్పత్తిని ప్రచురించండి</h2></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prdName" data-i18n="productNameLabel">ఉత్పత్తి పేరు</label>
+              <input type="text" id="prdName" placeholder="e.g. Pochampally Bridal Silk Saree" required />
+            </div>
+            <div class="form-group">
+              <label for="prdCategory" data-i18n="categoryLabel">రకం</label>
+              <select id="prdCategory">
+                <option value="Saree">Saree</option>
+                <option value="Fabric">Fabric</option>
+                <option value="Dupatta">Dupatta</option>
+                <option value="Stole">Stole</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prdMaterial" data-i18n="materialSingleLabel">నూలు (Material)</label>
+              <input type="text" id="prdMaterial" value="Pure Silk" required />
+            </div>
+            <div class="form-group">
+              <label for="prdPrice" data-i18n="sellingPriceLabel">అమ్మకపు ధర (₹)</label>
+              <input type="number" id="prdPrice" min="100" value="6500" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prdStock" data-i18n="stockLabel">స్టాక్ పరిమాణం (Stock)</label>
+              <input type="number" id="prdStock" min="0" value="4" required />
+            </div>
+            <div class="form-group">
+              <label for="prdColours" data-i18n="coloursOverrideLabel">రంగులు</label>
+              <input type="text" id="prdColours" value="Crimson, Gold" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prdDesc" data-i18n="productDescLabel">వివరణ</label>
+            <textarea id="prdDesc" rows="2" placeholder="Describe weave, border, pallu, and care instructions..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="publishBtn">ప్రచురించండి (Publish)</button>
+        </form>
+
+        <div id="mpCatalogSummary" class="market-meta-line" style="margin-bottom:12px;font-weight:700;"></div>
+        <div id="marketplaceProductsGrid" class="market-grid"></div>
+
+        <div id="artisansSection">
+          <div class="dash-section-title" style="margin-top:28px;">
+            <h2 data-i18n="registeredArtisansTitle">నమోదిత చేనేత కళాకారులు & టైలర్లు (Artisan Directory)</h2>
+          </div>
+          <div id="artisansGrid" class="market-grid"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 9B: GOOGLE GEMINI AI AGENT ORCHESTRATOR (HANDLOOM WEAVER MODULE ONLY) -->
+      <div id="wsPanelOrchestrator" class="ws-panel hidden">
+        <div class="card">
+          <div class="panel-header-row">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <h2 data-i18n="orchestratorTitle" style="margin:0;">AI ఏజెంట్ ఆర్కెస్ట్రేటర్</h2>
+                <span id="orchEngineBadge" style="font-size:0.75rem;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;">Google Gemini AI</span>
+              </div>
+              <p class="panel-sub" data-i18n="orchestratorSub">మార్కెట్, డిమాండ్, మీ మగ్గం వనరుల సాధ్యత, చేనేత డిజైన్ మరియు ధర ఏజెంట్లను సమన్వయం చేసి Google Gemini సిఫార్సు పొందండి.</p>
+            </div>
+          </div>
+          <form id="formOrchestrator" class="module-form" autocomplete="off">
+            <div class="field-group">
+              <label for="orchGoal" data-i18n="orchGoalLabel">మీ నేయడం లక్ష్యం లేదా ఉత్పత్తి ఆలోచనను నమోదు చేయండి</label>
+              <textarea id="orchGoal" rows="3" autocomplete="off" placeholder="ఉదా: పండుగ కోసం పోచంపల్లి పట్టు చీర క్రిమ్సన్ & బంగారు జరీ డిజైన్, మగ్గం సాధ్యత మరియు అమ్మకపు ధర సూచించండి..." required></textarea>
+            </div>
+            <p class="market-meta-line" data-i18n="orchestratorEphemeralNote" style="margin:0 0 10px;">గమనిక: మీ ప్రాంప్ట్‌లు తక్షణమే విశ్లేషించబడతాయి మరియు అప్లికేషన్‌లో సేవ్ చేయబడవు.</p>
+            <button type="submit" id="btnRunOrchestrator" class="btn-primary" data-i18n="runOrchestratorBtn">AI వర్క్‌ఫ్లో నడపండి</button>
+          </form>
+          <div id="orchestratorOutputBox" class="result-card hidden" style="margin-top:18px;"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 10: ORDERS, ENQUIRIES & NOTIFICATIONS -->
+      <div id="wsPanelOrders" class="ws-panel hidden">
+        <div class="market-summary-row" id="systemAnalyticsRow"></div>
+
+        <div class="dash-section-title">
+          <h2 data-i18n="ordersTitle">ఆర్డర్లు & ఉత్పత్తి స్థితి (Orders & Production Lifecycle)</h2>
+        </div>
+        <div id="ordersGrid" class="market-grid" style="margin-bottom:24px;"></div>
+
+        <div class="two-col-grid">
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div><h2 data-i18n="enquiriesTitle">కస్టమర్ విచారణలు (Enquiries)</h2></div>
+            </div>
+            <div id="enquiriesList" class="stack-list"></div>
+          </div>
+
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div><h2 data-i18n="notificationsTitle">నోటిఫికేషన్లు & ఆడిట్ లాగ్</h2></div>
+              <button type="button" class="btn-secondary" id="btnMarkNotifsRead" data-i18n="markAllReadBtn">అన్నీ చదివినట్లు గుర్తించు</button>
+            </div>
+            <div id="notificationsList" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 11: CUSTOMER SHOPPING CART & CHECKOUT -->
+      <div id="wsPanelCart" class="ws-panel hidden">
+        <div class="two-col-grid">
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="cartTitle">మీ షాపింగ్ బ్యాగ్ (Shopping Bag)</h2>
+                <p class="ws-card-sub" data-i18n="cartSub">పరిమాణం మార్చండి లేదా కస్టమ్ టైలరింగ్ జతచేసి ఆర్డర్ చేయండి.</p>
+              </div>
+              <button type="button" class="btn-icon-speak" id="btnSpeakCartSummary" title="Hear Cart Summary">🔊</button>
+            </div>
+            <div id="cartItemsList" class="stack-list"></div>
+          </div>
+
+          <form id="formCheckout" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="checkoutTitle">డెలివరీ & చెల్లింపు వివరాలు (Checkout)</h2>
+                <p class="ws-card-sub" data-i18n="checkoutSub">ఉచిత డెలివరీ • 7 రోజుల చేనేత నాణ్యత హామీ</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="chkAddress" data-i18n="shippingAddressLabel">పూర్తి డెలివరీ చిరునామా</label>
+              <textarea id="chkAddress" rows="2" placeholder="H.No 4-2-118, Subhash Nagar, Karimnagar, Telangana - 505001" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="paymentMethodLabel">చెల్లింపు విధానం</label>
+              <div class="payment-options">
+                <label class="pay-opt"><input type="radio" name="payMethod" value="COD" checked /> <span data-i18n="payCod">క్యాష్ ఆన్ డెలివరీ</span></label>
+                <label class="pay-opt"><input type="radio" name="payMethod" value="UPI (Simulated)" /> <span data-i18n="payUpi">యూపీఐ చెల్లింపు</span></label>
+                <label class="pay-opt"><input type="radio" name="payMethod" value="Card (Simulated)" /> <span data-i18n="payCard">డెబిట్ / క్రెడిట్ కార్డ్</span></label>
+              </div>
+            </div>
+
+            <!-- Payment Category Details Panels -->
+            <div id="paymentDetailsPanels" class="result-panel" style="margin-bottom:12px;">
+              <!-- 1. Cash on Delivery Details -->
+              <div id="payPanelCod">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="codPhone" data-i18n="codPhoneLabel">డెలివరీ కాంటాక్ట్ ఫోన్</label>
+                    <input type="tel" id="codPhone" placeholder="9876543210" maxlength="10" />
+                  </div>
+                  <div class="form-group">
+                    <label for="codSlot" data-i18n="codSlotLabel">డెలివరీ సమయం</label>
+                    <select id="codSlot">
+                      <option value="Morning (9 AM - 1 PM)">Morning (9 AM - 1 PM)</option>
+                      <option value="Afternoon (1 PM - 5 PM)">Afternoon (1 PM - 5 PM)</option>
+                      <option value="Evening (5 PM - 9 PM)">Evening (5 PM - 9 PM)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="codDoorMode" data-i18n="codDoorModeLabel">డెలివరీ వద్ద చెల్లింపు రకం</label>
+                  <select id="codDoorMode">
+                    <option value="Cash at Doorstep">Cash at Doorstep</option>
+                    <option value="Doorstep QR / UPI on Delivery">Doorstep QR / UPI on Delivery</option>
+                  </select>
+                </div>
+                <div class="market-meta-line" data-i18n="codInspectNote" style="color:var(--teal);font-weight:600;"></div>
+              </div>
+
+              <!-- 2. UPI Payment Details -->
+              <div id="payPanelUpi" class="hidden">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="upiApp" data-i18n="upiAppLabel">యూపీఐ యాప్</label>
+                    <select id="upiApp">
+                      <option value="PhonePe">PhonePe</option>
+                      <option value="Google Pay (GPay)">Google Pay (GPay)</option>
+                      <option value="Paytm UPI">Paytm UPI</option>
+                      <option value="BHIM UPI">BHIM UPI</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="upiId" data-i18n="upiIdLabel">మీ యూపీఐ ఐడి</label>
+                    <div style="display:flex;gap:6px;">
+                      <input type="text" id="upiId" placeholder="customer@ybl" style="flex:1;" />
+                      <button type="button" class="btn-secondary btn-sm" id="btnVerifyUpi" data-i18n="verifyUpiBtn">ఐడి తనిఖీ</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="upiVerifyStatus" class="market-meta-line" style="font-weight:700;"></div>
+              </div>
+
+              <!-- 3. Debit / Credit Card Details -->
+              <div id="payPanelCard" class="hidden">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cardType" data-i18n="cardTypeLabel">కార్డ్ రకం</label>
+                    <select id="cardType">
+                      <option value="Debit Card">Debit Card</option>
+                      <option value="Credit Card">Credit Card</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="cardHolder" data-i18n="cardHolderLabel">కార్డ్‌పై ఉన్న పేరు</label>
+                    <input type="text" id="cardHolder" placeholder="A. SHIVA SPOORTHI" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cardNumber"><span data-i18n="cardNumberLabel">16 అంకెల కార్డ్ నంబర్</span> <span id="cardNetworkBadge" class="market-cat-tag" style="margin-left:6px;">RuPay / Visa / Mastercard</span></label>
+                  <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4532 8910 2345 6789" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="cardExpiry" data-i18n="cardExpiryLabel">గడువు (MM/YY)</label>
+                    <input type="text" id="cardExpiry" maxlength="5" placeholder="08/29" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cardCvv" data-i18n="cardCvvLabel">సీవీవీ (CVV)</label>
+                    <input type="password" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="***" />
+                  </div>
+                </div>
+                <div class="market-meta-line" data-i18n="cardSecurityNote" style="font-size:0.78rem;color:var(--muted);"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="chkTailorSelect" data-i18n="chkTailorLabel">టైలర్‌ను జతచేయండి (ఐచ్ఛికం)</label>
+              <select id="chkTailorSelect">
+                <option value="">Handloom Product Only (Visible to Master Tailors)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="chkTailorNotes" data-i18n="chkNotesLabel">టైలరింగ్ / కుట్టు సూచనలు</label>
+              <input type="text" id="chkTailorNotes" placeholder="e.g., Saree fall &amp; pico, custom blouse stitching, or measurements" />
+            </div>
+
+            <div class="result-panel" style="margin-bottom:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong data-i18n="chkSmsHeading" style="color:#065f46;">📲 రియల్-టైమ్ SMS ఆర్డర్ అలర్ట్‌లు (DLT)</strong>
+                <span id="chkPhoneVerifyBadge" class="factor-tag">📱 Mobile</span>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.86rem;cursor:pointer;">
+                <input type="checkbox" id="chkSmsConsent" checked style="margin-top:3px;" />
+                <span data-i18n="chkSmsConsentText">నా నమోదిత మొబైల్ నంబర్‌కు ఆర్డర్ నిర్ధారణ, తయారీ, టైలరింగ్, షిప్పింగ్ మరియు డెలివరీ SMS నోటిఫికేషన్లు పంపడానికి నేను అంగీకరిస్తున్నాను.</span>
+              </label>
+              <div id="chkOtpBox" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn-secondary btn-sm" id="btnChkSendSmsOtp" data-i18n="verifySmsOtpBtn">OTP తో మొబైల్ ధృవీకరించు</button>
+                <input type="text" id="chkSmsOtpInput" maxlength="6" placeholder="6-digit OTP" style="width:118px;display:none;" />
+                <button type="button" class="btn-primary btn-sm" id="btnChkConfirmSmsOtp" style="display:none;" data-i18n="confirmOtpBtn">ధృవీకరించు</button>
+              </div>
+            </div>
+
+            <div id="checkoutBillBox" class="result-panel"></div>
+
+            <button type="submit" class="btn-primary btn-full" id="btnPlaceOrderCheckout">
+              <span data-i18n="placeOrderBtn">ఆర్డర్ నిర్ధారించండి</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 12: CUSTOMER WISHLIST -->
+      <div id="wsPanelWishlist" class="ws-panel hidden">
+        <div class="dash-section-title">
+          <h2 data-i18n="wishlistTitle">మీరు సేవ్ చేసిన చేనేత వస్త్రాలు</h2>
+        </div>
+        <div id="wishlistGrid" class="market-grid"></div>
+      </div>
+
+      <!-- PANEL 13: DEDICATED CUSTOMER TAILORING STUDIO (SEPARATE FROM HANDLOOM SHOPPING) -->
+      <div id="wsPanelCustomerTailoring" class="ws-panel hidden">
+        <div class="shop-hero-banner" style="background: linear-gradient(135deg, #431407 0%, #9a3412 52%, #b45309 100%);">
+          <div>
+            <h2 data-i18n="custTailorHeroTitle">టైలరింగ్ స్టూడియో — నిపుణులైన టైలర్లను ఎంచుకోండి</h2>
+            <p data-i18n="custTailorHeroSub">నమోదైన టైలర్ల అనుభవం మరియు ప్రత్యేక నైపుణ్యాలను చూసి, మీ కొలతలు మరియు వర్చువల్ ఫిట్‌తో టైలరింగ్ ఆర్డర్ ఇవ్వండి.</p>
+          </div>
+          <div class="shop-hero-actions">
+            <button type="button" class="btn-secondary" id="btnSpeakTailoringGuide">🔊 <span data-i18n="hearTailoringGuide">టైలరింగ్ వాయిస్ గైడ్</span></button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Left: Registered Tailors List (Experience & Specialties) -->
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="registeredTailorsHeading">నమోదిత టైలర్లు &amp; వారి నైపుణ్యాలు</h2>
+              </div>
+            </div>
+            <div id="customerTailorsList" class="stack-list" style="max-height:640px;"></div>
+          </div>
+
+          <!-- Right: Selected Tailor Booking + Measurements + Live Virtual Fit -->
+          <form id="formCustomerTailorBook" class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="bookTailorHeading">టైలర్ బుకింగ్, కొలతలు &amp; వర్చువల్ ఫిట్</h2>
+              </div>
+            </div>
+
+            <div class="result-panel" id="selectedTailorBox">
+              <strong data-i18n="selectedTailorLabel">ఎంచుకున్న టైలర్</strong>
+              <div id="selectedTailorInfo" class="market-meta-line" data-i18n="noTailorSelectedHint">
+                దయచేసి ఎడమవైపు ఉన్న కార్డులలో మీకు నచ్చిన టైలర్‌ను ఎంచుకోండి.
+              </div>
+            </div>
+            <input type="hidden" id="ctTailorId" value="" />
+            <input type="hidden" id="ctAvatarId" value="" />
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="ctGarment" data-i18n="tailorGarmentLabel">కుట్టించాల్సిన దుస్తులు</label>
+                <select id="ctGarment">
+                  <option value="Blouse Stitching">Blouse Stitching (₹650)</option>
+                  <option value="Bridal / Designer Blouse">Bridal / Designer Blouse (₹950)</option>
+                  <option value="Handloom Kurta">Handloom Kurta (₹850)</option>
+                  <option value="Saree Fall & Pico">Saree Fall &amp; Pico (₹350)</option>
+                  <option value="Lehenga / Gown">Lehenga / Gown (₹1800)</option>
+                  <option value="Mandarin Shirt">Mandarin Shirt (₹750)</option>
+                  <option value="Custom Alterations">Custom Alterations (₹400)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ctFabric" data-i18n="fabricSourceLabel">వస్త్రం వివరాలు</label>
+                <input type="text" id="ctFabric" placeholder="e.g. Pochampally Silk / Cotton 2.5m" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="ctHeight" data-i18n="heightLabel">ఎత్తు (సెం.మీ)</label>
+                <input type="number" id="ctHeight" min="110" max="220" value="165" required />
+              </div>
+              <div class="form-group">
+                <label for="ctChest" data-i18n="chestLabel">ఛాతీ (సెం.మీ)</label>
+                <input type="number" id="ctChest" min="60" max="150" value="92" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="ctWaist" data-i18n="waistLabel">నడుము (సెం.మీ)</label>
+                <input type="number" id="ctWaist" min="50" max="145" value="76" required />
+              </div>
+              <div class="form-group">
+                <label for="ctHip" data-i18n="hipLabel">తుంటి (సెం.మీ)</label>
+                <input type="number" id="ctHip" min="65" max="160" value="98" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="ctShoulder" data-i18n="shoulderLabel">భుజాలు (సెం.మీ)</label>
+                <input type="number" id="ctShoulder" min="30" max="65" value="40" required />
+              </div>
+              <div class="form-group">
+                <label for="ctColour" data-i18n="primaryColourLabel">ప్రధాన రంగు</label>
+                <input type="color" id="ctColour" value="#9f1239" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ctNotes" data-i18n="tailorNotesLabel">డిజైన్ / నెక్ / చేతుల సూచనలు</label>
+              <input type="text" id="ctNotes" placeholder="Boat neck, elbow sleeves, border trim..." />
+            </div>
+            <div class="form-group">
+              <label for="ctAddress" data-i18n="shippingAddressLabel">పూర్తి చిరునామా</label>
+              <input type="text" id="ctAddress" placeholder="H.No 4-2-118, Karimnagar - 505001" required />
+            </div>
+
+            <div class="ws-form-actions">
+              <button type="button" class="btn-secondary" id="btnPreviewTailorFit" data-i18n="previewTailorFitBtn">వర్చువల్ ఫిట్ ప్రివ్యూ చూడండి</button>
+              <button type="submit" class="btn-primary" id="btnSubmitTailorBook" data-i18n="submitTailorBookingBtn">ఎంచుకున్న టైలర్‌కు ఆర్డర్ పంపండి</button>
+            </div>
+
+            <div id="ctAvatarPreviewBox" class="avatar-preview-body hidden" style="margin-top:10px;"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 14: CUSTOMER SUPPORT CHAT (GOOGLE GEMINI AI) -->
+      <div id="wsPanelCustomerSupport" class="ws-panel hidden">
+        <div class="shop-hero-banner" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 100%);">
+          <div>
+            <span class="shop-hero-kicker" id="supportEngineBadge">Google Gemini Customer Care</span>
+            <h2 data-i18n="supportHeroTitle">24×7 AI కస్టమర్ సపోర్ట్ చాట్</h2>
+            <p data-i18n="supportHeroSub">మీ ఆర్డర్ స్థితి, టైలర్ కొలతలు, చెల్లింపులు మరియు చేనేత సంరక్షణ గురించి తక్షణ సహాయం పొందండి.</p>
+          </div>
+          <div class="shop-hero-actions">
+            <button type="button" class="btn-secondary" id="btnSpeakLastSupport">🔊 <span data-i18n="hearHelp">సహాయం వినండి</span></button>
+            <button type="button" class="btn-secondary" id="btnClearSupportChat" data-i18n="clearChatBtn">చాట్ క్లియర్</button>
+          </div>
+        </div>
+
+        <div class="workspace-card">
+          <div id="supportQuickTopics" class="filter-pills" style="margin-bottom:14px;"></div>
+          <div id="supportChatThread" class="stack-list" style="min-height:280px;max-height:440px;overflow-y:auto;padding:12px;background:#faf7f2;border:1px solid var(--border);border-radius:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;"></div>
+
+          <form id="formSupportChat" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" autocomplete="off">
+            <input type="text" id="supportInput" style="flex:1;min-width:220px;" placeholder="Ask about your orders, tailoring, payments, or handlooms..." required />
+            <button type="button" class="btn-secondary" id="btnSupportMic" title="Voice Input">🎙️</button>
+            <button type="submit" class="btn-primary" id="btnSendSupport" data-i18n="sendSupportBtn">పంపండి</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PANEL 15: INTERACT — DIRECT CUSTOMER <-> TAILOR MOBILE NUMBER CHAT -->
+      <div id="wsPanelInteract" class="ws-panel hidden">
+        <div class="shop-hero-banner" style="background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #115e59 100%);">
+          <div>
+            <span class="shop-hero-kicker" data-i18n="interactKicker">మొబైల్ నంబర్ ద్వారా నేరుగా కస్టమర్ &amp; టైలర్ చాట్</span>
+            <h2 data-i18n="interactHeroTitle">ఇంటరాక్ట్ — కస్టమర్ &amp; టైలర్ చాట్</h2>
+            <p data-i18n="interactHeroSub">టైలర్ లేదా కస్టమర్ యొక్క 10 అంకెల మొబైల్ నంబర్ నమోదు చేసి కొలతలు, డిజైన్ మరియు డెలివరీ గురించి నేరుగా చాట్ చేయండి.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Left: Mobile Number Lookup & Registered Contacts -->
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="interactContactsTitle">మొబైల్ నంబర్‌తో కనెక్ట్ అవ్వండి</h2>
+              </div>
+            </div>
+            <form id="formInteractConnect" style="display:flex;gap:8px;margin-bottom:14px;" autocomplete="off">
+              <input type="tel" id="interactPhoneInput" placeholder="Enter 10-digit mobile (e.g. 9000000003)" maxlength="14" style="flex:1;" required />
+              <button type="submit" class="btn-primary btn-sm" id="btnInteractConnect" data-i18n="interactConnectBtn">చాట్ ప్రారంభించు</button>
+            </form>
+            <div id="interactContactsList" class="stack-list" style="max-height:420px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Right: Live Thread -->
+          <div class="workspace-card">
+            <div class="ws-card-head" style="margin-bottom:10px;">
+              <div>
+                <h2 id="interactPeerTitle" data-i18n="interactSelectHint">చాట్ ఎంచుకోండి లేదా నంబర్ ఇవ్వండి</h2>
+                <p class="ws-card-sub" id="interactPeerMeta"></p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn-secondary btn-sm" id="btnInteractSpeakLast">🔊</button>
+                <button type="button" class="btn-secondary btn-sm" id="btnInteractRefresh" data-i18n="refreshBtn">రీఫ్రెష్</button>
+              </div>
+            </div>
+
+            <div id="interactChatThread" class="stack-list" style="min-height:280px;max-height:400px;overflow-y:auto;padding:12px;background:#faf7f2;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;">
+              <div class="market-meta-line" data-i18n="interactEmptyThread">నేరుగా మాట్లాడటానికి ఎడమవైపు మొబైల్ నంబర్ నమోదు చేయండి లేదా ఒక కాంటాక్ట్ ఎంచుకోండి.</div>
+            </div>
+
+            <form id="formInteractSend" style="display:flex;gap:8px;align-items:center;" autocomplete="off">
+              <input type="text" id="interactMsgInput" style="flex:1;" placeholder="Type message or stitching notes..." required />
+              <button type="button" class="btn-secondary" id="btnInteractMic" title="Voice Input">🎙️</button>
+              <button type="submit" class="btn-primary" id="btnSendInteract" data-i18n="sendSupportBtn">పంపండి</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 16: CUSTOMER REAL-TIME ORDER TRACKING & SMS NOTIFICATION HISTORY -->
+      <div id="wsPanelTracking" class="ws-panel hidden">
+        <div class="shop-hero-banner" style="background: linear-gradient(135deg, #1e293b 0%, #0f766e 55%, #047857 100%);">
+          <div>
+            <span class="shop-hero-kicker" id="smsGatewayBadge">SMS DLT &amp; Tracking Active</span>
+            <h2 data-i18n="trackingHeroTitle">ఆర్డర్ రియల్-టైమ్ ట్రాకింగ్ &amp; SMS చరిత్ర</h2>
+            <p data-i18n="trackingHeroSub">మీ ప్రతి ఆర్డర్ కోసం ప్రత్యేక ట్రాకింగ్ ఐడి, 9-దశల పురోగతి టైమ్‌లైన్ మరియు మీ నమోదిత మొబైల్ నంబర్‌కు పంపబడిన SMS నోటిఫికేషన్ వివరాలు చూడండి.</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom:20px;">
+          <!-- Left: Lookup & Consent/OTP Settings -->
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="trackLookupTitle">ఆర్డర్ ట్రాక్ చేయండి &amp; SMS సెట్టింగ్స్</h2>
+              </div>
+            </div>
+
+            <form id="formDashTrackOrder" style="display:flex;gap:8px;margin-bottom:14px;" autocomplete="off">
+              <input type="text" id="dashTrackOrderInput" placeholder="Enter Order ID (ord_...) or Tracking ID (KLVTRK-...)" style="flex:1;" required />
+              <button type="submit" class="btn-primary btn-sm" id="btnDashTrackSubmit" data-i18n="trackBtn">ట్రాక్ చేయండి</button>
+            </form>
+
+            <div class="result-panel" style="background:#f8fafc;border:1px solid var(--border);margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong data-i18n="smsPrefHeading">మొబైల్ OTP &amp; SMS అనుమతి</strong>
+                <span id="dashPhoneVerifyBadge" class="factor-tag">Unverified</span>
+              </div>
+              <div id="dashMaskedMobileLine" class="market-meta-line" style="margin:6px 0;"></div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;cursor:pointer;margin-bottom:8px;">
+                <input type="checkbox" id="chkGlobalSmsConsent" checked />
+                <span data-i18n="globalSmsConsentLabel">ఆర్డర్ &amp; డెలివరీ SMS నోటిఫికేషన్లను అనుమతించండి</span>
+              </label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn-secondary btn-sm" id="btnTrackSendVerifyOtp" data-i18n="verifySmsOtpBtn">OTP తో మొబైల్ ధృవీకరించు</button>
+                <input type="text" id="trackVerifyOtpInput" maxlength="6" placeholder="6-digit OTP" style="width:118px;display:none;" />
+                <button type="button" class="btn-primary btn-sm" id="btnTrackConfirmVerifyOtp" style="display:none;" data-i18n="confirmOtpBtn">ధృవీకరించు</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="display:block;margin-bottom:8px;" data-i18n="yourTrackedOrdersLabel">మీ ఆర్డర్లు (ట్రాక్ చేయడానికి క్లిక్ చేయండి)</strong>
+              <div id="dashTrackQuickList" class="stack-list" style="max-height:240px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- Right: Live 9-Stage Progress Timeline -->
+          <div class="workspace-card">
+            <div class="ws-card-head">
+              <div>
+                <h2 data-i18n="liveTimelineTitle">ప్రత్యక్ష ఆర్డర్ పురోగతి టైమ్‌లైన్</h2>
+                <p class="ws-card-sub" id="trackResultMeta"></p>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="btnRefreshDashTracking" data-i18n="refreshBtn">రీఫ్రెష్</button>
+            </div>
+            <div id="dashTrackingTimelineBox" class="stack-list">
+              <div class="market-meta-line" data-i18n="trackEmptyPrompt">టైమ్‌లైన్ చూడటానికి ఎడమవైపు ఒక ఆర్డర్‌ను ఎంచుకోండి లేదా ట్రాకింగ్ ఐడి నమోదు చేయండి.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMS Notification History Table -->
+        <div class="workspace-card">
+          <div class="ws-card-head">
+            <div>
+              <h2 data-i18n="smsHistoryTitle">SMS నోటిఫికేషన్ చరిత్ర (DLT / Gateway Delivery Log)</h2>
+              <p class="ws-card-sub" id="smsHistorySub"></p>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" id="btnRefreshSmsHistory" data-i18n="refreshBtn">రీఫ్రెష్</button>
+          </div>
+          <div id="smsHistoryTableWrap" style="overflow-x:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLIC / OTP ORDER TRACKING MODAL ==================== -->
+    <div id="publicTrackingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="publicTrackTitle">
+      <div class="modal-card" style="max-width:740px;">
+        <button type="button" class="modal-close" id="btnClosePublicTrackModal" aria-label="Close">✕</button>
+        <h2 id="publicTrackTitle" style="margin-top:0;" data-i18n="publicTrackTitle">📦 ఆర్డర్ ట్రాకింగ్ (Order ID + Mobile OTP)</h2>
+        <p class="panel-sub" data-i18n="publicTrackSub">మీ ఆర్డర్ లేదా ట్రాకింగ్ ఐడి మరియు నమోదిత 10 అంకెల మొబైల్ నంబర్ నమోదు చేసి OTP ద్వారా ప్రత్యక్ష స్థితి చూడండి.</p>
+
+        <form id="formPublicTrackOtp" class="module-form" autocomplete="off">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="pubTrackRef" data-i18n="pubTrackRefLabel">ఆర్డర్ ఐడి / ట్రాకింగ్ ఐడి</label>
+              <input type="text" id="pubTrackRef" placeholder="ord_... or KLVTRK-..." required />
+            </div>
+            <div class="form-group">
+              <label for="pubTrackPhone" data-i18n="pubTrackPhoneLabel">నమోదిత 10 అంకెల మొబైల్ నంబర్</label>
+              <div style="display:flex;gap:6px;">
+                <input type="tel" id="pubTrackPhone" maxlength="10" placeholder="9876543210" style="flex:1;" required />
+                <button type="button" class="btn-secondary btn-sm" id="btnSendPublicTrackOtp" data-i18n="sendOtpBtn">ఓటీపీ పంపండి</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-row-2" style="align-items:end;">
+            <div class="form-group">
+              <label for="pubTrackOtp" data-i18n="pubTrackOtpLabel">6 అంకెల OTP</label>
+              <input type="text" id="pubTrackOtp" maxlength="6" placeholder="123456" />
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn-primary btn-full" id="btnVerifyPublicTrack" data-i18n="verifyTrackBtn">✓ ధృవీకరించి ట్రాక్ చేయండి</button>
+            </div>
+          </div>
+        </form>
+        <div id="publicTrackAlert" class="alert hidden" style="margin-top:10px;"><span id="publicTrackAlertText"></span></div>
+        <div id="publicTrackResult" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <!-- ==================== RETURN / EXCHANGE REQUEST MODAL ==================== -->
+    <div id="returnExchangeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="retModalTitle">
+      <div class="modal-card" style="max-width:560px;">
+        <button type="button" class="modal-close" id="btnCloseReturnModal" aria-label="Close">✕</button>
+        <h2 id="retModalTitle" style="margin-top:0;" data-i18n="retModalTitle">↩️ ఆర్డర్ రిటర్న్ / ఎక్స్చేంజ్ అభ్యర్థన</h2>
+        <p class="panel-sub" id="retOrderSummaryLine"></p>
+
+        <form id="formReturnExchange" class="module-form" autocomplete="off">
+          <input type="hidden" id="retOrderIdInput" />
+          <div class="form-group">
+            <label data-i18n="retTypeLabel">అభ్యర్థన రకం</label>
+            <div class="payment-options">
+              <label class="pay-opt"><input type="radio" name="retType" value="Return" checked /> <span data-i18n="retTypeReturn">↩️ రిటర్న్ &amp; రిఫండ్</span></label>
+              <label class="pay-opt"><input type="radio" name="retType" value="Exchange" /> <span data-i18n="retTypeExchange">🔄 వస్తువు మార్పిడి (Exchange)</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="retReasonSelect" data-i18n="retReasonLabel">సంతృప్తి లేకపోవడానికి కారణం</label>
+            <select id="retReasonSelect" required>
+              <option value="Colour / Motif Mismatch">Colour / Motif Mismatch</option>
+              <option value="Size / Fitting Issue">Size / Fitting Issue</option>
+              <option value="Fabric Quality Dissatisfaction">Fabric Quality Dissatisfaction</option>
+              <option value="Zari / Border Defect on Delivery">Zari / Border Defect on Delivery</option>
+              <option value="Not Satisfied After Delivery">Not Satisfied After Delivery</option>
+            </select>
+          </div>
+
+          <div id="retRefundPanel" class="form-group">
+            <label for="retRefundMethod" data-i18n="retRefundMethodLabel">రిఫండ్ విధానం</label>
+            <select id="retRefundMethod">
+              <option value="Original Payment Mode / UPI">Original Payment Mode / UPI</option>
+              <option value="Bank Account / IMPS">Bank Account / IMPS</option>
+              <option value="KalaVastra Store Credit">KalaVastra Store Credit</option>
+            </select>
+          </div>
+
+          <div id="retExchangePanel" class="hidden">
+            <div class="form-group">
+              <label for="retExchangeProductSelect" data-i18n="retExchangeProdLabel">మార్పిడి కోసం కొత్త వస్త్రం (ఐచ్ఛికం)</label>
+              <select id="retExchangeProductSelect">
+                <option value="">Same Item — Different Shade / Size</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="retExchangePref" data-i18n="retExchangePrefLabel">మార్పిడి రంగు / సైజు వివరాలు</label>
+              <input type="text" id="retExchangePref" placeholder="e.g., Emerald Green shade or Size L" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="retDetails" data-i18n="retDetailsLabel">అదనపు వివరాలు</label>
+            <textarea id="retDetails" rows="2" placeholder="Describe any defect, shade difference, or pickup note..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="btnSubmitReturnExchange" data-i18n="retSubmitBtn">రిటర్న్ / ఎక్స్చేంజ్ అభ్యర్థన పంపండి</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== PRODUCT DETAIL & REVIEWS MODAL ==================== -->
+    <div id="productDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="btnClosePdModal" aria-label="Close">✕</button>
+        <div id="pdModalContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Right-Side Voice Assistant Dock (Simple Mic + Telugu/English Selector) -->
+  <aside class="floating-voice-dock" id="floatingVoiceDock" aria-label="Voice Assistant">
+    <div class="floating-voice-hud hidden" id="floatingVoiceHud" aria-live="polite">
+      <div class="floating-hud-header">
+        <span class="floating-hud-status" id="floatingVoiceStatus" data-i18n="voiceReady">సిద్ధంగా ఉంది</span>
+        <div class="floating-hud-actions">
+          <button type="button" class="floating-hud-mini" id="btnFloatingHandsFree" title="Hands-Free Continuous Voice">
+            <span id="floatingHandsFreeLabel">Hands-Free: Off</span>
+          </button>
+          <button type="button" class="floating-hud-mini" id="btnFloatingStop" title="Stop Voice">⏹</button>
+          <button type="button" class="floating-hud-mini" id="btnCloseFloatingHud" title="Minimize">✕</button>
+        </div>
+      </div>
+      <div class="floating-hud-body">
+        <div id="floatingWaveBars" class="voice-wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="floating-hud-text" id="floatingVoiceText" data-i18n="voiceWelcomeIdle">
+          నమస్కారం! మీరు కస్టమర్, టైలర్ లేదా చేనేత కళాకారుడిగా లాగిన్ అవ్వడానికి మీ పాత్రను ఎంచుకోండి.
+        </p>
+      </div>
+      <form id="floatingCmdForm" class="floating-hud-form" autocomplete="off">
+        <input type="text" id="floatingCmdInput" placeholder="Speak or type any command..." />
+        <button type="submit" class="floating-hud-send">Go</button>
+      </form>
+    </div>
+
+    <div class="floating-mic-column">
+      <div class="floating-lang-pill" role="group" aria-label="Voice Language">
+        <button type="button" class="floating-lang-btn active" data-lang="te" id="btnFloatingLangTe">తెలుగు</button>
+        <button type="button" class="floating-lang-btn" data-lang="en" id="btnFloatingLangEn">EN</button>
+      </div>
+      <div class="floating-mic-wrap">
+        <button type="button" class="floating-hud-toggle" id="btnToggleFloatingHud" title="Show/Hide Voice Transcript" aria-label="Toggle Voice Details">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="btn-floating-mic" id="btnFloatingMic" title="Tap to Speak (Telugu / English)" aria-label="Voice Microphone">
+          <span class="floating-mic-ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/i18n.js"></script>
+  <script src="/voice-helper.js"></script>
+  <script src="/avatar3d.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
