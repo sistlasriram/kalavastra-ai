@@ -1,11 +1,12 @@
 """Database initialization and helper utilities for the Handloom AI Platform."""
 
+import os
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = Path(os.environ.get("HANDLOOM_DATA_DIR", str(BASE_DIR / "data")))
 DB_PATH = DATA_DIR / "handloom_platform.db"
 
 

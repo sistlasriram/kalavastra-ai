@@ -1,0 +1,26 @@
+# Environment secrets (never commit!)
+.env
+.env.local
+.env.*.local
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# SQLite runtime journal & temp files
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Generated TTS audio cache
+data/tts_cache/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

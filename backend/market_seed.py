@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 
 from auth import hash_password
 from db import db_session
+import generative_design
 from generative_design import _render_procedural_textile_png
 
 MONTH_LABELS = [
@@ -449,18 +450,22 @@ def seed_marketplace_catalog() -> None:
             cols,
             motif,
         ) in starter_products:
-            img_url = _render_procedural_textile_png(
-                pid,
-                name,
-                {
-                    "category": cat,
-                    "colour_palette": cols,
-                    "motif": motif,
-                    "pattern": pat,
-                    "border_style": "Zari Temple Border",
-                    "pallu_style": "Woven Pallu",
-                },
-            )
+            custom_png = generative_design.DESIGN_STORAGE_DIR / f"{pid}.png"
+            if custom_png.is_file() and custom_png.stat().st_size > 0:
+                img_url = f"/storage/designs/{pid}.png"
+            else:
+                img_url = _render_procedural_textile_png(
+                    pid,
+                    name,
+                    {
+                        "category": cat,
+                        "colour_palette": cols,
+                        "motif": motif,
+                        "pattern": pat,
+                        "border_style": "Zari Temple Border",
+                        "pallu_style": "Woven Pallu",
+                    },
+                )
             existing = conn.execute("SELECT product_id FROM products WHERE product_id = ?", (pid,)).fetchone()
             if existing:
                 conn.execute("UPDATE products SET image_url = ? WHERE product_id = ?", (img_url, pid))

@@ -157,12 +157,15 @@
       : payload.message_en || payload.message_te;
   }
 
+  const API_BASE = (window.KALAVASTRA_API_BASE || "").replace(/\/+$/, "");
+
   async function api(path, { method = "GET", body = null } = {}) {
     const token = localStorage.getItem(TOKEN_KEY);
     const headers = { "Content-Type": "application/json" };
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
-    const res = await fetch(path, {
+    const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+    const res = await fetch(url, {
       method,
       headers,
       body: body ? JSON.stringify(body) : null,

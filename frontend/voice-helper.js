@@ -356,7 +356,8 @@
         return;
       }
 
-      const ttsUrl = `/api/tts?lang=${encodeURIComponent(speakLang)}&text=${encodeURIComponent(spokenText)}`;
+      const apiBase = (window.KALAVASTRA_API_BASE || "").replace(/\/+$/, "");
+      const ttsUrl = `${apiBase}/api/tts?lang=${encodeURIComponent(speakLang)}&text=${encodeURIComponent(spokenText)}`;
       const audioEl = document.getElementById("kalavastraTtsAudio") || new Audio();
       this.currentAudio = audioEl;
       let startedPlaying = false;

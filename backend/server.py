@@ -86,6 +86,12 @@ from voice_ai import get_voice_ai_status, process_auth_field_dictation, process_
 
 FRONTEND_DIR = ROOT_DIR / "frontend"
 STORAGE_DIR = ROOT_DIR / "storage"
+MAX_BODY_BYTES = int(os.environ.get("MAX_BODY_BYTES", str(15 * 1024 * 1024)))
+CORS_ALLOWED_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in os.environ.get("CORS_ALLOWED_ORIGINS", "*").split(",")
+    if o.strip()
+]
 
 
 class HandloomRequestHandler(BaseHTTPRequestHandler):
@@ -94,7 +100,23 @@ class HandloomRequestHandler(BaseHTTPRequestHandler):
     server_version = "HandloomPlatform/2.0"
 
     def log_message(self, format: str, *args) -> None:
-        print(f"[HTTP] {self.address_string()} - {format % args}")
+        print(f"[HTTP] {self.address_string()} - {format % args}", flush=True)
+
+    def _send_cors_headers(self) -> None:
+        origin = (self.headers.get("Origin") or "").rstrip("/")
+        if "*" in CORS_ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin or "*")
+        elif origin and origin in CORS_ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Max-Age", "86400")
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self._send_cors_headers()
+        self.end_headers()
 
     def _send_json(self, status: int, data: dict) -> None:
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -102,6 +124,7 @@ class HandloomRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._send_cors_headers()
         self.end_headers()
         self.wfile.write(body)
 
@@ -117,6 +140,8 @@ class HandloomRequestHandler(BaseHTTPRequestHandler):
 
     def _read_json_body(self) -> dict:
         length = int(self.headers.get("Content-Length", "0") or "0")
+        if length > MAX_BODY_BYTES:
+            raise AuthError(413, "PAYLOAD_TOO_LARGE", "Request payload exceeds upload limit.", "అప్‌లోడ్ పరిమితి మించిపోయింది.")
         if length <= 0:
             return {}
         raw = self.rfile.read(length)
@@ -483,19 +508,20 @@ class HandloomRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
 
-def run_server(host: str = "127.0.0.1", port: int = 8000) -> None:
+def run_server(host: str = "0.0.0.0", port: int = 8000) -> None:
     init_db()
     seed_market_data()
     seed_marketplace_catalog()
     server = ThreadingHTTPServer((host, port), HandloomRequestHandler)
-    print(f"Handloom AI Platform running at http://{host}:{port}")
+    print(f"Handloom AI Platform running at http://{host}:{port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nShutting down server...")
+        print("\nShutting down server...", flush=True)
         server.server_close()
 
 
 if __name__ == "__main__":
+    host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
-    run_server(port=port)
+    run_server(host=host, port=port)
