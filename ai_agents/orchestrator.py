@@ -52,18 +52,19 @@ def _select_agents_for_goal() -> List[str]:
 
 
 def _gemini_plan_weaver_goal(api_key: str, goal: str) -> Optional[Dict[str, str]]:
-    """Use Google Gemini 2.0 Flash to infer category, yarn material & motif focus from weaver goal."""
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    """Use Google Gemini to infer category, yarn material, weave pattern & motif focus from weaver goal."""
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={api_key}"
     prompt = (
         "Interpret this Handloom Weaver's production goal (Telugu or English) and return ONLY a JSON object with keys:\n"
         '- "category": one of ["Saree", "Kurta", "Dupatta", "Stole", "Fabric", ""]\n'
-        '- "material": concise yarn type e.g. "Pure Silk", "Organic Cotton", "Cotton-Silk Blend", or "Mercerized Cotton"\n'
-        '- "design_prompt": concise English visual description for a handloom textile swatch matching the goal\n\n'
+        '- "material": concise yarn type e.g. "Pure Silk", "Mulberry Silk", "Cotton-Silk Blend", "Tussar Silk", "Organic Cotton", "Mercerized Cotton", or "Linen-Cotton Blend"\n'
+        '- "pattern": concise traditional weave pattern e.g. "Double Ikat Weave", "Korvai Temple Weave", "Fine Jamdani Weave", "Extra-Weft Motif Weave", "Nizam Border Weave", "Checkered Handloom Weave", or "Fine Khadi Weave"\n'
+        '- "design_prompt": concise English visual description for a realistic handloom textile swatch matching the goal\n\n'
         f"Goal: {goal}"
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "thinkingConfig": {"thinkingBudget": 0}},
     }
     try:
         req = urllib.request.Request(
@@ -140,9 +141,11 @@ def run_orchestrator_workflow(token: str, payload: Dict[str, Any]) -> Dict[str, 
         goal=goal,
         context={
             "token": token,
-            "category": payload.get("category") or plan.get("category", ""),
-            "prompt": payload.get("prompt") or plan.get("design_prompt") or goal,
-            "material": payload.get("material") or plan.get("material", "Cotton-Silk Blend"),
+            "category": str(payload.get("category") or plan.get("category") or "").strip(),
+            "prompt": str(payload.get("prompt") or plan.get("design_prompt") or goal).strip(),
+            "material": str(payload.get("material") or plan.get("material") or "").strip(),
+            "pattern": str(payload.get("pattern") or plan.get("pattern") or "").strip(),
+            "colours": str(payload.get("colours") or "").strip(),
         },
         selected_agents=selected,
         requires_approval="DesignGenerationAgent" in selected,
@@ -191,7 +194,7 @@ def run_orchestrator_workflow(token: str, payload: Dict[str, Any]) -> Dict[str, 
     status = "Completed" if not state.errors else "CompletedWithWarnings"
     rec_id = f"rec_{uuid.uuid4().hex[:12]}"
     ai_provider = state.recommendation.get("ai_provider") or (
-        "Google Gemini (gemini-2.0-flash)" if api_key else "KalaVastra Multi-Agent Engine"
+        "Google Gemini (gemini-3.1-flash-lite)" if api_key else "KalaVastra Multi-Agent Engine"
     )
 
     # Ephemeral execution by design: user prompts & execution logs are NEVER stored in the database.
@@ -232,5 +235,5 @@ def list_agent_runs(token: str) -> Dict[str, Any]:
         "runs": [],
         "prompts_stored": False,
         "gemini_configured": bool(api_key),
-        "model": "Google Gemini (gemini-2.0-flash)" if api_key else "KalaVastra Multi-Agent Engine",
+        "model": "Google Gemini (gemini-3.1-flash-lite)" if api_key else "KalaVastra Multi-Agent Engine",
     }

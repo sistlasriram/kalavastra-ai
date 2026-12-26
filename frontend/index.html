@@ -1249,6 +1249,46 @@
             </div>
           </div>
           <form id="formOrchestrator" class="module-form" autocomplete="off">
+            <div class="form-row-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;">
+              <div class="field-group" style="margin:0;">
+                <label for="orchCategory">Category</label>
+                <select id="orchCategory">
+                  <option value="">Auto (AI Picks Best)</option>
+                  <option value="Saree">Saree</option>
+                  <option value="Dupatta">Dupatta</option>
+                  <option value="Stole">Stole</option>
+                  <option value="Kurta">Kurta</option>
+                  <option value="Fabric">Fabric</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label for="orchMaterial">Textile / Yarn</label>
+                <select id="orchMaterial">
+                  <option value="">Auto (Recommended)</option>
+                  <option value="Pure Silk">Pure Silk</option>
+                  <option value="Cotton-Silk Blend">Cotton-Silk Blend</option>
+                  <option value="Mulberry Silk">Mulberry Silk</option>
+                  <option value="Tussar Silk">Tussar Silk</option>
+                  <option value="Organic Cotton">Organic Cotton</option>
+                  <option value="Mercerized Cotton">Mercerized Cotton</option>
+                  <option value="Linen-Cotton Blend">Linen-Cotton Blend</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label for="orchPattern">Weave Pattern</label>
+                <select id="orchPattern">
+                  <option value="">Auto (Diverse Presets)</option>
+                  <option value="Double Ikat Weave">Double Ikat Weave</option>
+                  <option value="Korvai Temple Weave">Korvai Temple Weave</option>
+                  <option value="Fine Jamdani Weave">Fine Jamdani Weave</option>
+                  <option value="Handloom Jacquard Weave">Handloom Jacquard Weave</option>
+                  <option value="Extra-Weft Motif Weave">Extra-Weft Motif Weave</option>
+                  <option value="Nizam Border Weave">Nizam Border Weave</option>
+                  <option value="Checkered Handloom Weave">Checkered Handloom Weave</option>
+                  <option value="Fine Khadi Weave">Fine Khadi Weave</option>
+                </select>
+              </div>
+            </div>
             <div class="field-group">
               <label for="orchGoal" data-i18n="orchGoalLabel">మీ నేయడం లక్ష్యం లేదా ఉత్పత్తి ఆలోచనను నమోదు చేయండి</label>
               <textarea id="orchGoal" rows="3" autocomplete="off" placeholder="ఉదా: పండుగ కోసం పోచంపల్లి పట్టు చీర క్రిమ్సన్ & బంగారు జరీ డిజైన్, మగ్గం సాధ్యత మరియు అమ్మకపు ధర సూచించండి..." required></textarea>

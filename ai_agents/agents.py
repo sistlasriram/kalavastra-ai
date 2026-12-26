@@ -64,18 +64,182 @@ class DemandForecastingAgent:
         return {"forecasts": forecasts}
 
 
+CATEGORY_DESIGN_PRESETS: Dict[str, List[Dict[str, str]]] = {
+    "Saree": [
+        {
+            "label": "Pochampally Double Ikat",
+            "pattern": "Double Ikat Weave",
+            "motif": "Geometric Diamond Ikat",
+            "border_style": "Zari Temple Border",
+            "pallu_style": "Grand Ikat Diamond Pallu",
+            "colour_palette": "Crimson, Turmeric Gold, Peacock Teal",
+            "material": "Pure Silk",
+        },
+        {
+            "label": "Gadwal Korvai Zari",
+            "pattern": "Korvai Temple Weave",
+            "motif": "Temple Spire Motif",
+            "border_style": "Kumbham Gold Zari Border",
+            "pallu_style": "Contrast Tissue Zari Pallu",
+            "colour_palette": "Emerald, Turmeric Gold, Maroon",
+            "material": "Cotton-Silk Blend",
+        },
+        {
+            "label": "Venkatagiri Floral Jamdani",
+            "pattern": "Fine Jamdani Weave",
+            "motif": "Floral Lotus Jaal",
+            "border_style": "Delicate Gold Piping Border",
+            "pallu_style": "Inlaid Floral Jamdani Pallu",
+            "colour_palette": "Peach, Gold, Crimson",
+            "material": "Mulberry Silk",
+        },
+    ],
+    "Dupatta": [
+        {
+            "label": "Gadwal Floral Brocade",
+            "pattern": "Handloom Jacquard Weave",
+            "motif": "Floral Lotus Jaal",
+            "border_style": "Antique Gold Zari Border",
+            "pallu_style": "Rich Brocade Tassel Ends",
+            "colour_palette": "Emerald, Turmeric Gold, Maroon",
+            "material": "Cotton-Silk Blend",
+        },
+        {
+            "label": "Mangalagiri Zari Stripe",
+            "pattern": "Nizam Border Weave",
+            "motif": "Minimalist Woven Stripes",
+            "border_style": "Nizam Fine Zari Border",
+            "pallu_style": "Striped Contrast End Panel",
+            "colour_palette": "Terracotta, Ivory, Copper",
+            "material": "Mercerized Cotton",
+        },
+        {
+            "label": "Pochampally Diamond Ikat",
+            "pattern": "Double Ikat Weave",
+            "motif": "Geometric Diamond Ikat",
+            "border_style": "Self-Woven Zari Selvedge",
+            "pallu_style": "Geometric Tassel Pallu",
+            "colour_palette": "Crimson, Indigo, Gold",
+            "material": "Pure Silk",
+        },
+    ],
+    "Stole": [
+        {
+            "label": "Tussar Heritage Geometric",
+            "pattern": "Extra-Weft Motif Weave",
+            "motif": "Geometric Diamond Ikat",
+            "border_style": "Subtle Copper Zari Border",
+            "pallu_style": "Raw Silk Knotted Tassels",
+            "colour_palette": "Terracotta, Gold, Charcoal",
+            "material": "Tussar Silk",
+        },
+        {
+            "label": "Ponduru Khadi Minimalist",
+            "pattern": "Fine Khadi Weave",
+            "motif": "Minimalist Woven Stripes",
+            "border_style": "Clean Woven Selvedge",
+            "pallu_style": "Hand-Twisted Fringe Ends",
+            "colour_palette": "Ecru, Copper, Charcoal",
+            "material": "Organic Cotton",
+        },
+        {
+            "label": "Royal Ikat Evening Wrap",
+            "pattern": "Double Ikat Weave",
+            "motif": "Peacock Feather Butti",
+            "border_style": "Narrow Metallic Zari Border",
+            "pallu_style": "Shimmer Evening Zari Ends",
+            "colour_palette": "Royal Blue, Silver, Indigo",
+            "material": "Mulberry Silk",
+        },
+    ],
+    "Kurta": [
+        {
+            "label": "Mangalagiri Nizam Cotton",
+            "pattern": "Nizam Border Weave",
+            "motif": "Minimalist Woven Stripes",
+            "border_style": "Fine Antique Zari Selvedge",
+            "pallu_style": "Tailored Cut Yardage",
+            "colour_palette": "Indigo, Ivory, Gold",
+            "material": "Mercerized Cotton",
+        },
+        {
+            "label": "Siddipet Organic Checks",
+            "pattern": "Checkered Handloom Weave",
+            "motif": "Traditional Handloom Checks",
+            "border_style": "Contrast Dobby Border",
+            "pallu_style": "Uniform Running Yardage",
+            "colour_palette": "Olive, Ecru, Mustard",
+            "material": "Organic Cotton",
+        },
+        {
+            "label": "Pochampally Ikat Kurti",
+            "pattern": "Double Ikat Weave",
+            "motif": "Geometric Diamond Ikat",
+            "border_style": "Woven Geometric Trim",
+            "pallu_style": "Artisan Yardage Cut",
+            "colour_palette": "Mustard, Maroon, Indigo",
+            "material": "Cotton-Silk Blend",
+        },
+    ],
+    "Fabric": [
+        {
+            "label": "Handspun Linen-Cotton",
+            "pattern": "Fine Khadi Weave",
+            "motif": "Minimalist Woven Stripes",
+            "border_style": "Natural Slub Selvedge",
+            "pallu_style": "Shirting Yardage (2.5m)",
+            "colour_palette": "Ivory, Slate, Copper",
+            "material": "Linen-Cotton Blend",
+        },
+        {
+            "label": "Gadwal Zari Brocade Yardage",
+            "pattern": "Handloom Jacquard Weave",
+            "motif": "Floral Lotus Jaal",
+            "border_style": "Temple Zari Selvedge",
+            "pallu_style": "Blouse & Gown Yardage",
+            "colour_palette": "Emerald, Turmeric Gold, Crimson",
+            "material": "Cotton-Silk Blend",
+        },
+        {
+            "label": "Narayanpet Temple Checks",
+            "pattern": "Checkered Handloom Weave",
+            "motif": "Traditional Handloom Checks",
+            "border_style": "Temple Spire Selvedge",
+            "pallu_style": "Dress Material (3m)",
+            "colour_palette": "Maroon, Mustard, Emerald",
+            "material": "Mercerized Cotton",
+        },
+    ],
+}
+
+PATTERN_HOURS_MULTIPLIER: Dict[str, float] = {
+    "Double Ikat Weave": 1.25,
+    "Korvai Temple Weave": 1.2,
+    "Fine Jamdani Weave": 1.28,
+    "Handloom Jacquard Weave": 1.15,
+    "Extra-Weft Motif Weave": 1.12,
+    "Nizam Border Weave": 1.0,
+    "Checkered Handloom Weave": 0.95,
+    "Fine Khadi Weave": 0.92,
+}
+
+
 class WeaverResourceAgent:
     name = "WeaverResourceAgent"
 
     def run(self, state: WorkflowState) -> Dict[str, Any]:
         token = state.context.get("token", "")
+        preferred_cat = (state.context.get("category") or "").strip().lower()
         try:
             fea = analyze_weaver_feasibility(token)
-            best = fea["results"][0] if fea["results"] else None
+            results = fea.get("results") or []
+            matched_cat = [r for r in results if preferred_cat and (r.get("category") or "").lower() == preferred_cat]
+            best = matched_cat[0] if matched_cat else (results[0] if results else None)
             return {
                 "onboarding_required": False,
                 "feasible_count": fea["feasible_count"],
                 "top_match": best,
+                "category_matches": len(matched_cat),
                 "weaver_summary": fea.get("weaver_summary", {}),
                 "mode": "weaver_loom_feasibility",
             }
@@ -85,6 +249,7 @@ class WeaverResourceAgent:
                     "onboarding_required": True,
                     "feasible_count": 0,
                     "top_match": None,
+                    "category_matches": 0,
                     "weaver_summary": {},
                     "mode": "profile_incomplete",
                     "note_en": err.message_en,
@@ -102,21 +267,45 @@ class DesignGenerationAgent:
             (state.step_outputs.get("WeaverResourceAgent") or {}).get("top_match")
             or ((state.step_outputs.get("MarketResearchAgent") or {}).get("top_opportunities") or [None])[0]
         )
-        prompt = state.context.get("prompt") or state.goal
-        if top_opp:
-            cols = top_opp.get("recommended_colours")
-            if isinstance(cols, list):
-                cols = ", ".join(cols)
-            prompt = f"{prompt} — inspired by {top_opp['name']} ({cols or 'Crimson, Turmeric Gold'})"
-        res = generate_textile_design(
-            token,
-            {
-                "prompt": prompt,
-                "category": (top_opp or {}).get("category") or state.context.get("category") or "Saree",
-            },
-            persist=False,
-        )
-        return {"design": res["design"]}
+        req_cat = (state.context.get("category") or "").strip()
+        target_cat = req_cat or (top_opp or {}).get("category") or "Saree"
+        presets = CATEGORY_DESIGN_PRESETS.get(target_cat) or CATEGORY_DESIGN_PRESETS["Saree"]
+        req_pattern = (state.context.get("pattern") or "").strip()
+        req_colours = (state.context.get("colours") or "").strip()
+        base_prompt = state.context.get("prompt") or state.goal
+
+        concepts: List[Dict[str, Any]] = []
+        for idx, preset in enumerate(presets):
+            use_pattern = req_pattern if (idx == 0 and req_pattern) else preset["pattern"]
+            use_colours = req_colours if (idx == 0 and req_colours) else preset["colour_palette"]
+            concept_prompt = (
+                f"{base_prompt} — {preset['label']} {target_cat}, "
+                f"{use_pattern}, {preset['motif']}, {preset['border_style']}, colours: {use_colours}"
+            )
+            res = generate_textile_design(
+                token,
+                {
+                    "prompt": concept_prompt,
+                    "category": target_cat,
+                    "pattern": use_pattern,
+                    "motif": preset["motif"],
+                    "border_style": preset["border_style"],
+                    "pallu_style": preset["pallu_style"],
+                    "colour_palette": use_colours,
+                },
+                persist=False,
+            )
+            d = dict(res["design"])
+            d["concept_label"] = preset["label"]
+            d["recommended_material"] = preset["material"]
+            d["pattern"] = use_pattern
+            d["motif"] = preset["motif"]
+            d["border_style"] = preset["border_style"]
+            d["pallu_style"] = preset["pallu_style"]
+            d["colour_palette"] = use_colours
+            concepts.append(d)
+
+        return {"design": concepts[0], "design_concepts": concepts}
 
 
 class PricingAgent:
@@ -128,11 +317,25 @@ class PricingAgent:
             (state.step_outputs.get("WeaverResourceAgent") or {}).get("top_match")
             or ((state.step_outputs.get("MarketResearchAgent") or {}).get("top_opportunities") or [None])[0]
         )
+        primary_design = (state.step_outputs.get("DesignGenerationAgent") or {}).get("design") or {}
+        category = (state.context.get("category") or primary_design.get("category") or (top_opp or {}).get("category") or "Saree")
+        material = (
+            state.context.get("material")
+            or primary_design.get("recommended_material")
+            or (top_opp or {}).get("material")
+            or "Pure Silk"
+        )
+        pattern = primary_design.get("pattern") or state.context.get("pattern") or ""
+        base_hours = {"Saree": 28.0, "Dupatta": 14.0, "Stole": 10.0, "Kurta": 12.0, "Fabric": 8.0}.get(category, 16.0)
+        mult = PATTERN_HOURS_MULTIPLIER.get(pattern, 1.0)
         payload = {
-            "category": (top_opp or {}).get("category", "Saree"),
-            "material": (top_opp or {}).get("material", "Pure Silk"),
+            "category": category,
+            "material": material,
+            "weaving_hours": round(base_hours * mult, 1),
         }
-        return calculate_pricing_guidance(token, payload)
+        res = calculate_pricing_guidance(token, payload)
+        res["pattern_complexity_factor"] = mult
+        return res
 
 
 class TailorAssistanceAgent:
@@ -185,8 +388,8 @@ def _call_gemini_weaver_recommendation(
     lang: str,
     grounded_facts: Dict[str, Any],
 ) -> Optional[Dict[str, Any]]:
-    """Use Google Gemini 2.0 Flash to synthesize explainable Handloom Weaver recommendations."""
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    """Use Google Gemini to synthesize explainable Handloom Weaver recommendations."""
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={api_key}"
     prompt = (
         "You are an expert Handloom Weaving Advisor in the KalaVastra Multi-Agent Orchestrator for Handloom Weavers.\n"
         "Using ONLY the verified Market, Demand, Weaver Loom Feasibility, Textile Design, and Cost/Pricing JSON below, "
@@ -201,7 +404,7 @@ def _call_gemini_weaver_recommendation(
     )
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json", "thinkingConfig": {"thinkingBudget": 0}},
     }
     try:
         req = urllib.request.Request(
@@ -336,7 +539,7 @@ class RecommendationAgent:
             }
             gem = _call_gemini_weaver_recommendation(api_key, state.goal, state.language, grounded_facts)
             if gem:
-                ai_provider = "Google Gemini (gemini-2.0-flash)"
+                ai_provider = "Google Gemini (gemini-3.1-flash-lite)"
                 title = str(gem.get("title") or title)
                 reason_en = str(gem.get("reason_en") or reason_en)
                 reason_te = str(gem.get("reason_te") or reason_te)

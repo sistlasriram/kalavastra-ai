@@ -3078,7 +3078,12 @@
         try {
           const res = await api("/api/agents/orchestrate", {
             method: "POST",
-            body: { goal: goalText },
+            body: {
+              goal: goalText,
+              category: $("orchCategory") ? $("orchCategory").value : "",
+              material: $("orchMaterial") ? $("orchMaterial").value : "",
+              pattern: $("orchPattern") ? $("orchPattern").value : "",
+            },
           });
           // Clear prompt immediately so it is never persisted in DOM or app state
           $("orchGoal").value = "";
@@ -3089,7 +3094,11 @@
           const marketOut = out.MarketResearchAgent || {};
           const demandOut = out.DemandForecastingAgent || {};
           const feaOut = out.WeaverResourceAgent || {};
-          const designObj = (out.DesignGenerationAgent || {}).design || {};
+          const designOut = out.DesignGenerationAgent || {};
+          const designObj = designOut.design || {};
+          const designConcepts = Array.isArray(designOut.design_concepts) && designOut.design_concepts.length
+            ? designOut.design_concepts
+            : (designObj.image_url ? [designObj] : []);
           const pricingOut = out.PricingAgent || {};
 
           const topOpp = (marketOut.top_opportunities || [])[0] || {};
@@ -3123,23 +3132,43 @@
               <div style="background:#faf6ee;border:1px solid var(--border);border-radius:14px;padding:12px;">
                 ${
                   designObj.image_url
-                    ? `<img src="${designObj.image_url}" alt="AI Handloom Design Preview" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(45,26,12,0.14);" />`
+                    ? `<img id="orchPrimaryImg" src="${designObj.image_url}" alt="AI Handloom Design Preview" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(45,26,12,0.14);" />`
                     : ""
                 }
-                <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+                <div id="orchPrimaryTags" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
                   <span class="market-cat-tag">${designObj.category || "Saree"}</span>
                   <span class="factor-tag">${designObj.motif || "Traditional Motif"}</span>
                   <span class="factor-tag">${designObj.border_style || "Zari Border"}</span>
                 </div>
                 <div class="market-meta-line" style="margin-top:8px;">
-                  <strong>${isTe ? "రంగులు" : "Palette"}:</strong> ${designObj.colour_palette || "Crimson, Turmeric Gold"}
+                  <strong>${isTe ? "రంగులు" : "Palette"}:</strong> <span id="orchPrimaryPalette">${designObj.colour_palette || "Crimson, Turmeric Gold"}</span>
                 </div>
                 <div class="market-meta-line">
-                  <strong>${isTe ? "నేత & పల్లు" : "Weave & Pallu"}:</strong> ${designObj.pattern || ""} • ${designObj.pallu_style || ""}
+                  <strong>${isTe ? "నేత & పల్లు" : "Weave & Pallu"}:</strong> <span id="orchPrimaryWeave">${designObj.pattern || ""} • ${designObj.pallu_style || ""}</span>
                 </div>
                 <div class="market-meta-line" style="font-size:0.78rem;opacity:0.85;">
                   ${isTe ? "AI ఇంజిన్" : "AI Engine"}: ${aiProvider}
                 </div>
+                ${
+                  designConcepts.length > 1
+                    ? `<div style="margin-top:10px;">
+                         <div style="font-size:0.76rem;font-weight:700;color:var(--burgundy);margin-bottom:6px;">
+                           ${isTe ? "విభిన్న డిజైన్ ఎంపికలు (క్లిక్ చేసి చూడండి)" : "Diverse Design Concepts (click to preview)"}
+                         </div>
+                         <div id="orchConceptGallery" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                           ${designConcepts
+                             .map(
+                               (c, i) => `
+                             <button type="button" class="orch-concept-thumb" data-idx="${i}" style="border:${i === 0 ? "2px solid #0d9488" : "1px solid var(--border)"};border-radius:8px;padding:3px;background:#fff;cursor:pointer;text-align:left;">
+                               <img src="${c.image_url}" alt="${c.concept_label || c.pattern || "Design"}" style="width:100%;height:54px;object-fit:cover;border-radius:5px;display:block;" />
+                               <div style="font-size:0.65rem;font-weight:600;margin-top:3px;line-height:1.15;color:#1f2937;">${c.concept_label || c.pattern || `Style ${i + 1}`}</div>
+                             </button>`
+                             )
+                             .join("")}
+                         </div>
+                       </div>`
+                    : ""
+                }
               </div>
 
               <div>
@@ -3191,6 +3220,27 @@
               </div>
             </div>
           `;
+
+          box.querySelectorAll(".orch-concept-thumb").forEach((thumb) => {
+            thumb.addEventListener("click", () => {
+              const idx = Number(thumb.getAttribute("data-idx") || "0");
+              const c = designConcepts[idx];
+              if (!c) return;
+              box.querySelectorAll(".orch-concept-thumb").forEach((b) => {
+                b.style.border = b === thumb ? "2px solid #0d9488" : "1px solid var(--border)";
+              });
+              if ($("orchPrimaryImg") && c.image_url) $("orchPrimaryImg").src = c.image_url;
+              if ($("orchPrimaryTags")) {
+                $("orchPrimaryTags").innerHTML = `
+                  <span class="market-cat-tag">${c.category || "Saree"}</span>
+                  <span class="factor-tag">${c.motif || "Traditional Motif"}</span>
+                  <span class="factor-tag">${c.border_style || "Zari Border"}</span>
+                `;
+              }
+              if ($("orchPrimaryPalette")) $("orchPrimaryPalette").textContent = c.colour_palette || "";
+              if ($("orchPrimaryWeave")) $("orchPrimaryWeave").textContent = `${c.pattern || ""} • ${c.pallu_style || ""}`;
+            });
+          });
 
           const speakBtn = $("btnSpeakOrchResult");
           if (speakBtn) {
